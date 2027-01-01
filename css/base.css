@@ -58,14 +58,13 @@ section[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focus-visible, h3[tabind
 .skip-link{
   position:fixed; left:var(--gutter); top:-90px; z-index:200;
   background:var(--crema); color:var(--rojo); padding:12px 18px; border-radius:var(--radius-s);
-  font-weight:700; transition:top .2s var(--ease-out);
+  font-weight:700; transition:top calc(.2s * var(--mov)) var(--ease-out);
 }
 .skip-link:focus{ top:12px; }
 
 /* ---------- superficies de sección ---------- */
 .seccion{ position:relative; background:var(--bg); color:var(--tx); }
 
-/* Movimiento reducido: los estados cambian igual, sin recorridos */
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{ transition-duration:.01ms !important; }
-}
+/* Lenis solo suaviza la rueda; lo que tiene su propio scroll se queda con el suyo */
+.lenis-stopped{ overflow:clip; }
+.lenis-smooth iframe{ pointer-events:none; }

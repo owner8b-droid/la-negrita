@@ -2,6 +2,7 @@
 import { cantidad, enlaceWa } from "./pedido.js";
 import { colones, escapar, nombreCorto, sinTildes } from "./formato.js";
 import { esRecorte, giro, imagen } from "./imagen.js";
+import { quieto } from "./ir.js";
 
 const ENCARGOS = { id: "encargos", nombre: "Por encargo" };
 // bandejas que ocupan dos espacios porque la pieza es larga o alta
@@ -64,9 +65,11 @@ export function crearVitrina({ catalogo, pedido, config, alElegir }) {
   }
   new ResizeObserver(ajustarNota).observe(bandejas);
 
-  function pintar(productos) {
-    const poner = () => { bandejas.innerHTML = productos.length ? productos.map(bandeja).join("") + nota : ""; ajustarNota(); marcar(); };
-    if (fx.cambio) fx.cambio(bandejas, poner); else poner();
+  function pintar(productos, sentido = 0) {
+    bandejas.innerHTML = productos.length ? productos.map(bandeja).join("") + nota : "";
+    ajustarNota();
+    marcar();
+    if (sentido) fx.cambio?.(bandejas, sentido);
   }
 
   lista.innerHTML = categorias.map((c) =>
@@ -74,6 +77,8 @@ export function crearVitrina({ catalogo, pedido, config, alElegir }) {
   const pestanas = [...lista.children];
 
   function elegir(id, { foco = false } = {}) {
+    const lugar = (x) => categorias.findIndex((c) => c.id === x);
+    const sentido = Math.sign(lugar(id) - lugar(categoria));
     categoria = id;
     buscar.value = "";
     mensaje.replaceChildren();
@@ -86,10 +91,10 @@ export function crearVitrina({ catalogo, pedido, config, alElegir }) {
         if (foco) t.focus();
         // solo mueve la fila de pestañas, nunca la página
         const x = t.offsetLeft - (lista.clientWidth - t.offsetWidth) / 2;
-        lista.scrollTo({ left: x, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        lista.scrollTo({ left: x, behavior: quieto.matches ? "auto" : "smooth" });
       }
     }
-    pintar(todos.filter((p) => p.categoria === id));
+    pintar(todos.filter((p) => p.categoria === id), sentido);
   }
 
   function filtrar() {

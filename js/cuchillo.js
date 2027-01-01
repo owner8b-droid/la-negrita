@@ -34,6 +34,9 @@ function trocitos(c = 9, f = 3) {
   return salida;
 }
 
+// milisegundos hasta que el cuchillo pasa por encima de cada pieza (js/fx/balanza.js)
+const SALIDA = { bistec: (i, n) => 40 + (i / n) * 440, trocitos: (i) => 500 + azar(i + 7) * 90 };
+
 export function crearCuchillo() {
   const sec = document.querySelector(".s-servicio");
   const tabla = sec.querySelector(".tabla");
@@ -42,19 +45,20 @@ export function crearCuchillo() {
   const nota = sec.querySelector(".srv-nota");
   const fx = { filo: null };
   let corte = "bistec";
+  const retraso = (i, n) => Math.round(SALIDA[corte]?.(i, n) ?? 0);
 
   function cortar() {
     const g = GROSOR[+barra.value];
     const piezas = corte === "bistec" ? tajadas(g.n) : corte === "trocitos" ? trocitos() : [{ clip: [[-9, -9], [109, -9], [109, 109], [-9, 109]], x: 0, y: 0, r: 0 }];
     tabla.dataset.corte = corte;
     tabla.innerHTML = `<div class="tajada">${piezas.map((p, i) =>
-      `<i style="clip-path:${poligono(p.clip)};--x:${pct(p.x)};--y:${pct(p.y)};--r:${p.r.toFixed(1)}deg;--i:${i};transform-origin:${p.o ? `${pct(p.o[0])} ${pct(p.o[1])}` : `${pct((p.clip[0][0] + p.clip[1][0]) / 2)} 100%`}"></i>`).join("")}</div><div class="molida"></div>`;
+      `<i style="clip-path:${poligono(p.clip)};--x:${pct(p.x)};--y:${pct(p.y)};--r:${p.r.toFixed(1)}deg;--d:${retraso(i, piezas.length)};transform-origin:${p.o ? `${pct(p.o[0])} ${pct(p.o[1])}` : `${pct((p.clip[0][0] + p.clip[1][0]) / 2)} 100%`}"></i>`).join("")}</div><div class="molida"></div>`;
     tabla.setAttribute("aria-label", corte === "bistec" ? `El lomo cortado en bistec ${g.dicho}` : corte === "trocitos" ? "El lomo cortado en trocitos" : corte === "molido" ? "Carne molida, en tortas" : "El lomo entero");
     zona.toggleAttribute("inert", corte !== "bistec");
     barra.style.setProperty("--avance", `${barra.value * 50}%`);
     barra.setAttribute("aria-valuetext", g.dicho);
     nota.textContent = corte === "bistec" ? g.nota : NOTA[corte];
-    // un cuadro entero y luego se abre: así se ve el corte
+    // un cuadro entero y luego se abre, siguiendo al cuchillo
     requestAnimationFrame(() => requestAnimationFrame(() => tabla.classList.add("abierta")));
     tabla.classList.remove("abierta");
     fx.filo?.(tabla, corte, piezas.length);
@@ -64,5 +68,5 @@ export function crearCuchillo() {
     cortar();
   });
   cortar();
-  return { fx, cortar };
+  return { fx, cortar, juntar: () => tabla.classList.remove("abierta") };
 }

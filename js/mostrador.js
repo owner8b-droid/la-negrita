@@ -84,5 +84,5 @@ export function crearMostrador({ pedido, catalogo, alPoner }) {
 
   montar();
   pintar("inicio");
-  return { fx, ventana };
+  return { fx, ventana, repesar: (llega) => fx.pantalla?.(lecturas(pedido.productos.get(it.id), it), lcd, "poner", llega) };
 }

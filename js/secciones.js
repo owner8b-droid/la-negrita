@@ -36,6 +36,14 @@ export function polaroids(catalogo) {
   }).join("");
 }
 
+/** El texto de las bandas se repite hasta cubrir la pantalla más ancha y lo que recorren con el scroll. */
+export function bandas() {
+  document.querySelectorAll(".banda-fila").forEach((fila) => {
+    const copia = `<span class="banda-copia" aria-hidden="true">${fila.innerHTML}</span>`;
+    fila.insertAdjacentHTML("beforeend", copia.repeat(Math.min(14, Math.ceil((Math.max(innerWidth, 1440) * 1.9) / fila.offsetWidth))));
+  });
+}
+
 export function crearWipe() {
   const w = document.querySelector(".wipe");
   const barra = w.querySelector("input");

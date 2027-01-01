@@ -7,12 +7,14 @@ import { crearComanda } from "./comanda.js";
 import { crearMostrador } from "./mostrador.js";
 import { crearCocina } from "./cocina.js";
 import { crearCuchillo } from "./cuchillo.js";
-import { cortesDeLaCasa, crearWipe, polaroids, verduleria, visita } from "./secciones.js";
+import { bandas, cortesDeLaCasa, crearWipe, polaroids, verduleria, visita } from "./secciones.js";
 import { ANCHA, crearHojas } from "./hojas.js";
 import { avisar } from "./aviso.js";
 import { colones } from "./formato.js";
 import { enlaceWa } from "./pedido.js";
 import { estado } from "./horario.js";
+import { enlacesInternos, irA, quieto } from "./ir.js";
+import { caer, deslizar, envolver, imprimir, pantallaViva, pasarCuchillo, pegar } from "./fx/balanza.js";
 
 const raiz = document.documentElement;
 const lado = document.getElementById("lado");
@@ -63,14 +65,29 @@ function precios(productos) {
   });
 }
 
+/** La cortina: dos jalones, el corte cae en el plato y los números se asientan. Una vez por sesión. */
+async function levantar(mostrador) {
+  if (!raiz.classList.contains("bajada")) return;
+  const foto = document.querySelector(".hb-carne img");
+  await Promise.race([foto.decode().catch(() => {}), new Promise((r) => setTimeout(r, 900))]);
+  raiz.classList.replace("bajada", "abriendo");
+  try { sessionStorage.setItem("lanegrita:abierto", "1"); } catch { /* sin almacenamiento, sube cada vez */ }
+  mostrador.repesar(960);
+  setTimeout(() => raiz.classList.remove("abriendo"), 3000);
+}
+
 function sinCatalogo() {
+  raiz.classList.replace("bajada", "abriendo");
   document.querySelector(".vit-mensaje").innerHTML = 'No pudimos cargar la lista. <button type="button" class="enlace">Intentar de nuevo</button> También puede llamar al <a href="tel:+50625510239">2551-0239</a> o escribir por <a href="https://wa.me/50688747436">WhatsApp</a>.';
   document.querySelector(".vit-mensaje button").addEventListener("click", () => location.reload());
 }
 
 async function iniciar() {
-  raiz.classList.replace("no-js", "js");
+  raiz.classList.remove("no-js");
+  raiz.classList.add("js");
   temaTopbar();
+  bandas();
+  enlacesInternos();
 
   let catalogo;
   try {
@@ -87,8 +104,8 @@ async function iniciar() {
   cortesDeLaCasa(pedido);
   polaroids(catalogo);
   visita(config);
-  crearWipe();
-  crearCuchillo();
+  const wipe = crearWipe();
+  const cuchillo = crearCuchillo();
   let vitrina;
   let ultimaBandeja = null;
 
@@ -96,9 +113,11 @@ async function iniciar() {
   const balanza = crearBalanza({
     pedido,
     alQuitar() { soltar(); hojas.cerrar("balanza"); if (ANCHA.matches) vitrina.enfocar(ultimaBandeja); },
-    alPoner({ p, cambio }) {
+    alPoner({ p, cambio, clave }) {
+      const plato = balanza.el.querySelector(".bz-plato").getBoundingClientRect();
       soltar();
       hojas.cerrar("balanza");
+      if (!cambio) alPedido(plato, clave);
       const verPedido = ANCHA.matches ? null : { texto: "Ver pedido", hacer: () => hojas.abrir("comanda") };
       avisar(cambio ? "Listo, así queda." : "Listo. ¿Qué más le doy?", verPedido);
       vitrina.enfocar(p.id);
@@ -121,16 +140,40 @@ async function iniciar() {
 
   // ---------- otras formas de llegar a la balanza ----------
   const listo = (texto = "Listo. ¿Qué más le doy?") => avisar(texto, { texto: "Ver pedido", hacer: () => verComanda() });
-  crearMostrador({ pedido, catalogo, alPoner: () => listo() });
-  crearCocina({ pedido, catalogo, alPoner: listo });
+  const caja = (s) => document.querySelector(s).getBoundingClientRect();
+  const mostrador = crearMostrador({ pedido, catalogo, alPoner: () => { alPedido(caja(".hb .bz-plato")); listo(); } });
+  const cocina = crearCocina({ pedido, catalogo, alPoner: (texto) => { alPedido(caja(".rc-lineas")); listo(texto); } });
   verduleria({ pedido, comanda });
+  const seccionVitrina = document.getElementById("vitrina");
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-pesar]");
     if (!b) return;
     vitrina.mostrar(b.dataset.pesar);
-    if (ANCHA.matches) document.getElementById("vitrina").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (ANCHA.matches) irA(seccionVitrina);
     pesar(b.dataset.pesar);
   });
+
+  // ---------- movimiento que acompaña cada acción ----------
+  /** El paquete va a la línea nueva de la comanda si se está viendo; si no, al botón o a la barra del pedido. */
+  function alPedido(desde, clave) {
+    if (quieto.matches) return;
+    envolver(desde, () => {
+      if (!ANCHA.matches) return barra;
+      const linea = clave && [...comanda.el.querySelectorAll(".cm-linea")].find((l) => l.dataset.clave === clave);
+      const r = linea?.getBoundingClientRect();
+      return r?.height && r.top > 0 && r.bottom < innerHeight ? linea : botonTb;
+    });
+  }
+  const conMovimiento = () => {
+    const si = !quieto.matches;
+    for (const x of [balanza, mostrador]) Object.assign(x.fx, { pantalla: si ? pantallaViva() : null, caer: si ? caer : null });
+    vitrina.fx.cambio = si ? deslizar : null;
+    comanda.fx.imprimir = si ? imprimir : null;
+    cocina.fx.cambio = si ? pegar : null;
+    cuchillo.fx.filo = si ? pasarCuchillo : null;
+  };
+  conMovimiento();
+  quieto.addEventListener("change", conMovimiento);
 
   // ---------- accesos al pedido ----------
   const barra = document.querySelector(".barra-pedido");
@@ -138,7 +181,7 @@ async function iniciar() {
   const verComanda = () => {
     if (hojas.abrir("comanda")) return;
     if (balanza.enPlato()) { balanza.vaciar(); soltar(); }
-    document.getElementById("vitrina").scrollIntoView({ behavior: "smooth", block: "start" });
+    irA(seccionVitrina);
     comanda.el.querySelector("#cm-titulo").focus({ preventScroll: true });
   };
   document.querySelectorAll("[data-abrir-comanda]").forEach((b) => b.addEventListener("click", verComanda));
@@ -160,6 +203,15 @@ async function iniciar() {
   accesos();
 
   enVivo(config, () => comanda.pintarDias());
+  levantar(mostrador);
+
+  // GSAP y Lenis entran cuando la página ya se puede usar
+  const alRato = window.requestIdleCallback ?? ((f) => setTimeout(f, 300));
+  const despues = () => alRato(() => {
+    new Image().src = "assets/cut/paquete-a.webp";
+    if (!quieto.matches) import("./fx/index.js").then((m) => m.animar({ cuchillo, wipe })).catch((e) => console.warn("Sin animaciones de scroll:", e));
+  }, { timeout: 2000 });
+  if (document.readyState === "complete") despues(); else addEventListener("load", despues, { once: true });
 }
 
 iniciar();

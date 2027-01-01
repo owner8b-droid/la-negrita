@@ -39,6 +39,7 @@
   --barra-h:0px;          /* alto de la barra "Su pedido" en móvil, lo pone comanda.js */
   --corte:clamp(20px, 4.2vw, 64px);  /* caída de la diagonal entre secciones */
 
+  --mov:1;  /* multiplica la duración de todo lo que se desplaza, gira o crece: 0 con movimiento reducido */
   --ease-out:cubic-bezier(.2,.8,.2,1);
   --ease-inout:cubic-bezier(.65,0,.35,1);
 
@@ -49,6 +50,9 @@
 @media (min-width:900px){
   :root{ --topbar-h:76px; --fs-body:18px; --fs-chico:16px; }
 }
+
+/* Con movimiento reducido los estados cambian sin recorrido; los cambios de color y de opacidad se quedan. */
+@media (prefers-reduced-motion:reduce){ :root{ --mov:0; } }
 
 /* Tema por sección. La topbar toma el mismo valor mientras la sección pasa por debajo. */
 [data-theme="rojo"]{ --bg:var(--rojo); --tx:var(--crema); --tx-2:#F7DDCB; --linea:rgb(245 239 227 / .32); --foco:var(--amarillo); }

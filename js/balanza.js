@@ -3,6 +3,7 @@ import { colones, enLetras, enMinuscula, kilos, kilosEnPalabras, nombreCorto, pa
 import { ajustar, calcular, claveLinea, frase, GROSORES, LIMITES, modos, opcionInicial, personas, sinPrecio } from "./pedido.js";
 import { crearLcd } from "./lcd.js";
 import { imagen } from "./imagen.js";
+import { quieto } from "./ir.js";
 
 const MODO = { kilos: "Kilos", plata: "Plata", personas: "Personas", piezas: "Piezas", unidad: "Unidades" };
 const ICONO = { Entero: "entero", "En bistec": "bistec", "En trocitos": "trocitos", Molido: "molido", "En trozos": "trozos", Deshuesado: "deshuesado" };
@@ -162,7 +163,7 @@ export function crearBalanza({ pedido, alPoner, alQuitar }) {
     } else if (name === "grosor") actual.it.grosor = value;
     else if (e.target === barra) actual.it.valor = ajustar(actual.it.modo, barra.value);
     pintar();
-    if (value === "En bistec") $(".bz-grosores").scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (value === "En bistec") $(".bz-grosores").scrollIntoView({ block: "nearest", behavior: quieto.matches ? "auto" : "smooth" });
   });
   mando.addEventListener("click", (e) => {
     const b = e.target.closest("[data-paso]");

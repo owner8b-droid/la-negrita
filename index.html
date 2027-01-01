@@ -3,6 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    // La primera vez de la sesión la cortina arranca abajo y js/main.js la levanta. Con un enlace directo o con movimiento reducido ya está arriba.
+    (function (r) {
+      var c = "js";
+      try { if (!location.hash && !sessionStorage.getItem("lanegrita:abierto") && !matchMedia("(prefers-reduced-motion: reduce)").matches) c += " bajada"; } catch (e) {}
+      r.className = c;
+    })(document.documentElement);
+  </script>
   <title>Carnicería La Negrita · Pedidos por WhatsApp en Cartago</title>
   <meta name="description" content="Pida por kilos, por plata o para tantas personas, y díganos cómo se lo cortamos. Res, cerdo, pollo, embutidos, pescado y verdulería en Cartago. Lunes a sábado, de 8:00 a.m. a 6:00 p.m.">
   <!-- Vista previa: quitar esta línea cuando el dueño confirme el IVA (ver LEEME.md) -->
@@ -26,6 +34,7 @@
   <link rel="modulepreload" href="js/comanda.js">
   <link rel="modulepreload" href="js/mostrador.js">
   <link rel="modulepreload" href="js/data/fotos.js">
+  <link rel="modulepreload" href="js/fx/balanza.js">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -331,15 +340,15 @@
           <p class="lead">Por encargo. Díganos para cuántos es y le cotizamos.</p>
           <button class="btn btn-rojo" type="button" data-pesar="cerdo-horneado">Cotizar cerdo horneado</button>
         </header>
-        <figure class="wipe" style="--w:50%">
+        <figure class="wipe" style="--w:50%" data-entra>
           <img class="wipe-antes" src="assets/img/cerdo-horneado-antes-960.webp" srcset="assets/img/cerdo-horneado-antes-600.webp 600w, assets/img/cerdo-horneado-antes-960.webp 960w" sizes="(min-width: 1000px) 760px, 92vw" width="960" height="540" alt="Tres piezas de cerdo todavía pálidas en una bandeja con papel aluminio" loading="lazy" decoding="async">
           <img class="wipe-despues" src="assets/img/cerdo-horneado-despues-960.webp" srcset="assets/img/cerdo-horneado-despues-600.webp 600w, assets/img/cerdo-horneado-despues-960.webp 960w" sizes="(min-width: 1000px) 760px, 92vw" width="960" height="540" alt="Dos piezas de cerdo doradas en el horno" loading="lazy" decoding="async">
-          <span class="wipe-rotulo wipe-entra" aria-hidden="true">Así entra</span>
-          <span class="wipe-rotulo wipe-sale" aria-hidden="true">Así sale</span>
+          <span class="wipe-capa" aria-hidden="true"><span class="wipe-rotulo wipe-entra">Así entra</span></span>
+          <span class="wipe-capa" aria-hidden="true"><span class="wipe-rotulo wipe-sale">Así sale</span></span>
           <span class="wipe-filo" aria-hidden="true"></span>
           <input type="range" min="0" max="100" value="50" aria-label="Comparar el cerdo antes y después del horno" aria-valuetext="mitad crudo, mitad horneado">
         </figure>
-        <ul class="polaroids" role="list" aria-label="Preparados por encargo"></ul>
+        <ul class="polaroids" role="list" aria-label="Preparados por encargo" data-entra="hijos"></ul>
       </div>
     </section>
 
@@ -355,7 +364,7 @@
             <button class="btn btn-linea" type="button" data-pesar="cerdo-en-canal-o-medio-canal"><span>Agregarlo a mi pedido</span></button>
           </div>
         </div>
-        <figure class="enc-foto"><img src="assets/img/canal-cerdo-600.webp" width="600" height="540" alt="Canales de cerdo colgados" loading="lazy" decoding="async"></figure>
+        <figure class="enc-foto" data-entra><img src="assets/img/canal-cerdo-600.webp" width="600" height="540" alt="Canales de cerdo colgados" loading="lazy" decoding="async"></figure>
       </div>
     </section>
 
@@ -366,7 +375,7 @@
           <h2 class="display" id="t-verduleria">Y de una vez, la verdura</h2>
           <p class="lead">En el mismo local hay verduras y abarrotes. Apunte lo que ocupa y va en el mismo pedido.</p>
         </header>
-        <form class="ver-lista">
+        <form class="ver-lista" data-entra>
           <label class="marcador" for="ver-texto">¿Qué le agrego?</label>
           <textarea id="ver-texto" rows="3" placeholder="Cebolla, culantro, papas…"></textarea>
           <button class="btn btn-verde" type="submit">Apúntemelo</button>
@@ -376,7 +385,7 @@
           <p>Cebolla, tomate, culantro y chile dulce.</p>
         </div>
       </div>
-      <div class="ver-tira" tabindex="0" role="group" aria-label="Fotos de la verdulería">
+      <div class="ver-tira" data-entra="hijos" tabindex="0" role="group" aria-label="Fotos de la verdulería">
         <img src="assets/img/verduleria-1-960.webp" srcset="assets/img/verduleria-1-600.webp 600w, assets/img/verduleria-1-960.webp 960w" sizes="(min-width: 900px) 560px, 78vw" width="960" height="720" alt="Zanahoria, piña, banano, tomate y chile dulce debajo de los estantes de abarrotes" loading="lazy" decoding="async">
         <img src="assets/img/verduleria-2-960.webp" srcset="assets/img/verduleria-2-600.webp 600w, assets/img/verduleria-2-960.webp 960w" sizes="(min-width: 900px) 560px, 78vw" width="960" height="720" alt="Banano, ayote y culantro, con un manojo de cebollas colgado a la par" loading="lazy" decoding="async">
         <img src="assets/img/verduleria-3-960.webp" srcset="assets/img/verduleria-3-600.webp 600w, assets/img/verduleria-3-960.webp 960w" sizes="(min-width: 900px) 560px, 78vw" width="960" height="720" alt="Plátanos y cebollas colgados junto a los estantes" loading="lazy" decoding="async">
@@ -387,7 +396,7 @@
     <!-- ===== Visítenos ===== -->
     <section class="seccion corte s-visita" id="visita" data-theme="rojo" aria-labelledby="t-visita">
       <div class="wrap vis">
-        <figure class="vis-foto">
+        <figure class="vis-foto" data-entra>
           <img src="assets/img/local-960.webp" srcset="assets/img/local-600.webp 600w, assets/img/local-960.webp 960w" sizes="(min-width: 1000px) 700px, 92vw" width="960" height="720" alt="Interior del local: la vitrina de marco rojo al fondo, con abarrotes y verdura a la izquierda" loading="lazy" decoding="async">
           <figcaption class="flecha flecha-crema"><span>Bienvenidos</span></figcaption>
         </figure>
@@ -419,7 +428,7 @@
   </main>
 
   <footer class="pie" data-theme="rojo">
-    <div class="pie-cortina"><img src="assets/brand/logo-una-tinta.svg" alt="Carnicería La Negrita" width="380" height="387" loading="lazy" decoding="async"></div>
+    <div class="pie-cortina"><div class="pc-hoja"><img src="assets/brand/logo-una-tinta.svg" alt="Carnicería La Negrita" width="380" height="387" loading="lazy" decoding="async"></div></div>
     <div class="wrap pie-datos">
       <p>© 2027 Carnicería La Negrita</p>
       <p><a href="tel:+50625510239" class="num">2551-0239</a> · <a class="num" href="https://wa.me/50688747436" data-wa="¡Hola, Carnicería La Negrita!" target="_blank" rel="noopener">8874-7436</a></p>

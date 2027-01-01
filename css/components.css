@@ -2,7 +2,7 @@
 .topbar{
   position:sticky; top:0; z-index:50; height:var(--topbar-h);
   display:flex; align-items:center; gap:12px;
-  padding-inline:max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+  padding-inline:max(var(--gutter), (100% - var(--ancho)) / 2, env(safe-area-inset-left)) max(var(--gutter), (100% - var(--ancho)) / 2, env(safe-area-inset-right));
   background:var(--bg); color:var(--tx);
   transition:background-color .35s var(--ease-out), color .35s var(--ease-out);
 }
@@ -14,7 +14,8 @@
 }
 .estado-luz{ width:11px; height:11px; border-radius:50%; flex:none; background:transparent; border:2px solid currentColor; }
 [data-estado="abierto"] .estado-luz{ background:var(--amarillo); border-color:var(--amarillo); box-shadow:0 0 0 2px var(--carbon); }
-@media (max-width:1079px){ .btn-tb-pedido{ display:none; } }
+@media (max-width:1079px){ .topbar .btn-tb-pedido{ display:none; } } /* abajo ya está la barra del pedido */
+@media (max-width:359px){ .topbar .estado{ font-size:13px; gap:7px; } .topbar .btn{ padding-inline:10px; } }
 .solo-angosto{ display:inline; } .solo-ancho{ display:none; }
 @media (min-width:700px){ .solo-angosto{ display:none; } .solo-ancho{ display:inline; } }
 .tb-cuenta{
@@ -24,7 +25,7 @@
 
 /* ============ Botones ============ */
 .btn{
-  display:inline-flex; align-items:center; justify-content:center; gap:.55em;
+  position:relative; display:inline-flex; align-items:center; justify-content:center; gap:.55em;
   min-height:54px; padding:12px 24px; border-radius:10px;
   font-family:var(--f-display); font-weight:800; font-size:22px; line-height:1; letter-spacing:.015em;
   text-transform:uppercase; text-decoration:none; text-align:center;

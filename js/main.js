@@ -1,9 +1,13 @@
 // Carnicería La Negrita: arranque. Carga el catálogo y conecta vitrina, balanza y comanda.
 import { getCatalogo } from "./data/source.js";
 import { crearPedido } from "./estado.js";
-import { crearVitrina } from "./vitrina.js";
+import { crearVitrina, precioTarjeta } from "./vitrina.js";
 import { crearBalanza } from "./balanza.js";
 import { crearComanda } from "./comanda.js";
+import { crearMostrador } from "./mostrador.js";
+import { crearCocina } from "./cocina.js";
+import { crearCuchillo } from "./cuchillo.js";
+import { cortesDeLaCasa, crearWipe, polaroids, verduleria, visita } from "./secciones.js";
 import { ANCHA, crearHojas } from "./hojas.js";
 import { avisar } from "./aviso.js";
 import { colones } from "./formato.js";
@@ -39,6 +43,7 @@ function enVivo(config, alCambiar) {
       if (t.textContent !== e.texto) t.textContent = e.texto;
     });
     raiz.dataset.local = e.abierto ? "abierto" : "cerrado";
+    document.querySelector(".cortina-letrero").textContent = e.abierto || !e.proxima ? "" : `Cerrado. Abrimos ${e.proxima.dia} a las ${e.proxima.hora}`;
     alCambiar?.(e);
   };
   pintar();
@@ -48,6 +53,14 @@ function enVivo(config, alCambiar) {
 
 function enlacesWa(config) {
   document.querySelectorAll("[data-wa]").forEach((a) => { a.href = enlaceWa(config.whatsapp, a.dataset.wa); });
+}
+
+/** Precios sueltos en el HTML: siempre salen del catálogo. */
+function precios(productos) {
+  document.querySelectorAll("[data-precio]").forEach((el) => {
+    const p = productos.get(el.dataset.precio);
+    if (p) el.outerHTML = precioTarjeta(p);
+  });
 }
 
 function sinCatalogo() {
@@ -70,6 +83,12 @@ async function iniciar() {
   enlacesWa(config);
 
   const pedido = crearPedido(catalogo);
+  precios(pedido.productos);
+  cortesDeLaCasa(pedido);
+  polaroids(catalogo);
+  visita(config);
+  crearWipe();
+  crearCuchillo();
   let vitrina;
   let ultimaBandeja = null;
 
@@ -99,6 +118,19 @@ async function iniciar() {
   });
   vitrina = crearVitrina({ catalogo, pedido, config, alElegir: (id) => pesar(id) });
   soltar();
+
+  // ---------- otras formas de llegar a la balanza ----------
+  const listo = (texto = "Listo. ¿Qué más le doy?") => avisar(texto, { texto: "Ver pedido", hacer: () => verComanda() });
+  crearMostrador({ pedido, catalogo, alPoner: () => listo() });
+  crearCocina({ pedido, catalogo, alPoner: listo });
+  verduleria({ pedido, comanda });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-pesar]");
+    if (!b) return;
+    vitrina.mostrar(b.dataset.pesar);
+    if (ANCHA.matches) document.getElementById("vitrina").scrollIntoView({ behavior: "smooth", block: "start" });
+    pesar(b.dataset.pesar);
+  });
 
   // ---------- accesos al pedido ----------
   const barra = document.querySelector(".barra-pedido");

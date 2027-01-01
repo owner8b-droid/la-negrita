@@ -96,6 +96,9 @@ RECORTES = {
         (142, 216), (166, 202), (250, 206), (330, 213), (430, 216), (560, 213), (608, 197), (654, 182), (700, 186), (723, 166), (732, 147), (762, 130), (850, 114), (960, 114), (1008, 126), (1034, 138), (1048, 200), (1054, 262), (1046, 340), (1040, 400), (1028, 458), (980, 480), (930, 488), (880, 494), (830, 498), (760, 507), (690, 493), (610, 498), (560, 508), (480, 518), (420, 533), (350, 558), (280, 588), (210, 612), (160, 622), (128, 632), (102, 634), (78, 600), (56, 588), (64, 560), (60, 500), (46, 460), (60, 400), (84, 340), (113, 300), (132, 250)], 0, 0),
 }
 
+# los mismos recortes, girados para colgarlos del riel ("Los cortes de la casa")
+COLGADOS = {"lomito": 84, "lomo-entero": -94, "churrasco": -86}
+
 
 def a_lineal(a):
     a = a / 255.0
@@ -192,6 +195,8 @@ def main():
             if conservar:  # la máscara la pone el polígono: usar la foto completa
                 origen = args.fotos / f"{png}.jpg"
             exportar(recorte(origen, borrar, conservar, giro, fuerza), CUT, nombre, (480, 1000), alpha_quality=90)
+            if nombre in COLGADOS:
+                exportar(recorte(origen, borrar, conservar, COLGADOS[nombre], fuerza), CUT, f"{nombre}-colgado", (300, 1000), alpha_quality=90)
     manifiesto()
 
 
@@ -213,8 +218,13 @@ def manifiesto():
         carpeta = "cut" if ("cut", clave) in fotos else "img"
         f = fotos[(carpeta, clave)]
         lineas.append(f'  "{clave}": {{ dir: "{carpeta}", anchos: {sorted(f["anchos"])}, w: {f["w"]}, h: {f["h"]} }},')
+    lineas += ["};", "", "// Las que además tienen la foto completa, con su fondo (polaroids)", "export const COMPLETAS = {"]
+    for carpeta, clave in sorted(fotos):
+        if carpeta == "img" and ("cut", clave) in fotos:
+            f = fotos[(carpeta, clave)]
+            lineas.append(f'  "{clave}": {{ dir: "img", anchos: {sorted(f["anchos"])}, w: {f["w"]}, h: {f["h"]} }},')
     MANIFIESTO.write_text("\n".join([*lineas, "};", ""]), encoding="utf-8")
-    print("Manifiesto →", MANIFIESTO.relative_to(RAIZ), len(lineas) - 3, "fotos")
+    print("Manifiesto →", MANIFIESTO.relative_to(RAIZ), len(fotos), "archivos")
 
 
 if __name__ == "__main__":

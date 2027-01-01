@@ -18,6 +18,14 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/sections.css">
 
+  <link rel="modulepreload" href="js/estado.js">
+  <link rel="modulepreload" href="js/pedido.js">
+  <link rel="modulepreload" href="js/formato.js">
+  <link rel="modulepreload" href="js/balanza.js">
+  <link rel="modulepreload" href="js/vitrina.js">
+  <link rel="modulepreload" href="js/comanda.js">
+  <link rel="modulepreload" href="js/mostrador.js">
+  <link rel="modulepreload" href="js/data/fotos.js">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -65,9 +73,79 @@
   </header>
 
   <main id="contenido">
+    <!-- ===== La fachada: rótulo, ventana y mostrador ===== -->
     <section class="seccion s-hero" id="inicio" data-theme="rojo" aria-labelledby="t-hero">
-      <div class="wrap">
-        <h1 class="rotulo" id="t-hero">La carnicería de barrio de Cartago</h1>
+      <div class="wrap fachada">
+        <h1 class="rotulo" id="t-hero"><span>La carnicería</span> <span>de barrio</span> <span>de Cartago</span></h1>
+
+        <div class="ventana">
+          <div class="cortina" aria-hidden="true"><p class="cortina-letrero"></p></div>
+          <div class="riel" aria-hidden="true"></div>
+          <ul class="colgantes" role="list" aria-label="Tres cortes de la casa">
+            <li class="colgante"><button class="tarjeta" type="button" data-mostrador="tomahawk"><span class="tj-nombre">Tomahawk</span><span class="tj-precio num" data-precio="tomahawk"></span></button></li>
+            <li class="colgante"><button class="tarjeta" type="button" data-mostrador="lomito"><span class="tj-nombre">Lomito</span><span class="tj-precio num" data-precio="lomito"></span></button></li>
+            <li class="colgante"><button class="tarjeta" type="button" data-mostrador="churrasco"><span class="tj-nombre">Churrasco</span><span class="tj-precio num" data-precio="churrasco"></span></button></li>
+          </ul>
+          <p class="recado marcador">Pida por kilos, por plata o para tantas personas.</p>
+          <a class="flecha" href="#vitrina"><span>Haga su pedido</span></a>
+          <div class="hb" aria-hidden="true">
+            <div class="hb-carne"><img src="assets/cut/tomahawk-938.webp" srcset="assets/cut/tomahawk-480.webp 480w, assets/cut/tomahawk-938.webp 938w" sizes="(min-width: 900px) 540px, 74vw" width="938" height="622" alt="" fetchpriority="high"></div>
+            <div class="bz-plato"></div>
+            <div class="hb-poste"></div>
+            <div class="bz-pantalla hb-pantalla">
+              <div class="lcd"><span>Peso kg</span><svg data-hero-lcd="peso" data-celdas="5"></svg></div>
+              <div class="lcd"><span>Precio/kg</span><svg data-hero-lcd="precio" data-celdas="5"></svg></div>
+              <div class="lcd"><span>Total ₡</span><svg data-hero-lcd="total" data-celdas="6"></svg></div>
+            </div>
+          </div>
+        </div>
+
+        <form class="mostrador" aria-label="Pida como en el mostrador">
+          <p class="deme">
+            <span>Deme</span>
+            <span class="hueco"><span class="hueco-texto" aria-hidden="true" data-hueco="cuanto">un</span><select name="cuanto" aria-label="Cuánto"></select></span>
+            <span class="deme-de" hidden>de</span>
+            <span class="hueco"><span class="hueco-texto" aria-hidden="true" data-hueco="que">tomahawk</span><select name="que" aria-label="Qué corte"></select></span>
+            <span class="hueco" data-como hidden><span class="hueco-texto" aria-hidden="true" data-hueco="como"></span><select name="como" aria-label="Cómo se lo corto"></select></span>
+          </p>
+          <button class="btn btn-rojo mostrador-poner" type="submit"><span>Póngamelo</span><span class="num" data-hero-total></span></button>
+        </form>
+
+        <div class="zocalo">
+          <p class="telefonos">
+            <a href="tel:+50625510239"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg><span class="num">2551-0239</span></a>
+            <a href="https://wa.me/50688747436" data-wa="¡Hola, Carnicería La Negrita!" target="_blank" rel="noopener"><svg class="ico ico-lleno" aria-hidden="true"><use href="#i-wa"/></svg><span class="num">8874-7436</span></a>
+          </p>
+          <button class="btn btn-amarillo zocalo-siempre" type="button" data-siempre hidden><svg class="ico" aria-hidden="true"><use href="#i-repetir"/></svg><span>Póngame lo de siempre</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Bandas ===== -->
+    <section class="s-marquee" data-theme="rojo" aria-label="Lo que vendemos y cuándo">
+      <div class="banda banda-roja"><p class="banda-fila">Res <i></i> Cerdo <i></i> Pollo <i></i> Embutidos <i></i> Pescado <i></i> Verdulería <i></i></p></div>
+      <div class="banda banda-acero"><p class="banda-fila">Lunes a sábado · 8 a.m. a 6 p.m. <i></i> Pedidos por WhatsApp <i></i> 8874-7436 <i></i></p></div>
+    </section>
+
+    <!-- ===== ¿Qué va a cocinar? ===== -->
+    <section class="seccion s-cocina" id="cocina" data-theme="crema" aria-labelledby="t-cocina">
+      <div class="wrap coc">
+        <header class="coc-cabeza">
+          <h2 class="display" id="t-cocina">¿Qué va a cocinar?</h2>
+          <p class="lead">Díganos el plato y para cuántos. Nosotros le decimos qué corte y cuánto lleva.</p>
+        </header>
+        <div class="coc-platos" role="group" aria-label="Platos"></div>
+        <article class="receta" id="receta" aria-labelledby="rc-nombre" hidden>
+          <h3 class="marcador rc-nombre" id="rc-nombre"></h3>
+          <div class="rc-gente">
+            <button class="tecla-redonda" type="button" data-gente="-1" aria-label="Una persona menos"><svg class="ico" aria-hidden="true"><use href="#i-menos"/></svg></button>
+            <output class="num" aria-live="polite"></output>
+            <button class="tecla-redonda" type="button" data-gente="1" aria-label="Una persona más"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg></button>
+          </div>
+          <ul class="rc-lineas" role="list"></ul>
+          <button class="btn btn-rojo rc-poner" type="button"><span>Póngame todo</span><span class="num rc-total"></span></button>
+          <p class="rc-nota">Cantidades aproximadas. Las puede cambiar en su pedido.</p>
+        </article>
       </div>
     </section>
 
@@ -208,11 +286,144 @@
         </div>
       </div>
     </section>
+
+    <!-- ===== Los cortes de la casa: colgados del riel ===== -->
+    <section class="seccion corte s-casa" id="casa" data-theme="crema" aria-labelledby="t-casa">
+      <div class="wrap casa-cabeza">
+        <h2 class="display" id="t-casa">Los cortes de la casa</h2>
+      </div>
+      <div class="casa-riel">
+        <ul class="casa-fila" role="list" aria-label="Cortes de la casa" tabindex="0"></ul>
+      </div>
+    </section>
+
+    <!-- ===== Cortamos a su gusto ===== -->
+    <section class="seccion corte s-servicio" id="servicio" data-theme="rojo" aria-labelledby="t-servicio">
+      <div class="wrap srv">
+        <header class="srv-cabeza">
+          <h2 class="display" id="t-servicio">Cortamos a su gusto</h2>
+          <p class="lead">El mismo lomo, como usted lo ocupe. Toque un corte y se lo mostramos.</p>
+        </header>
+        <div class="srv-mando">
+          <fieldset class="teclas srv-cortes">
+            <legend class="visually-hidden">¿Cómo lo quiere ver?</legend>
+            <label class="tecla tecla-corte"><input type="radio" name="demo" value="entero"><svg class="ico" aria-hidden="true"><use href="#i-entero"/></svg><span>Entero</span></label>
+            <label class="tecla tecla-corte"><input type="radio" name="demo" value="bistec" checked><svg class="ico" aria-hidden="true"><use href="#i-bistec"/></svg><span>En bistec</span></label>
+            <label class="tecla tecla-corte"><input type="radio" name="demo" value="trocitos"><svg class="ico" aria-hidden="true"><use href="#i-trocitos"/></svg><span>En trocitos</span></label>
+            <label class="tecla tecla-corte"><input type="radio" name="demo" value="molido"><svg class="ico" aria-hidden="true"><use href="#i-molido"/></svg><span>Molido</span></label>
+          </fieldset>
+          <div class="srv-grosor">
+            <label for="srv-grosor">Usted elige el grosor</label>
+            <input class="romana" id="srv-grosor" type="range" min="0" max="2" step="1" value="1">
+          </div>
+          <p class="marcador srv-nota" aria-live="polite"></p>
+        </div>
+        <div class="tabla" data-corte="bistec" role="img" aria-label="Lomo entero cortado en bistec"></div>
+      </div>
+      <p class="cinta marcador"><span>Empacado al vacío, si lo va a guardar</span></p>
+    </section>
+
+    <!-- ===== Del horno y la olla ===== -->
+    <section class="seccion corte s-preparados" id="preparados" data-theme="kraft" aria-labelledby="t-preparados">
+      <div class="wrap pre">
+        <header class="pre-cabeza">
+          <h2 class="display" id="t-preparados">Del horno y la olla</h2>
+          <p class="lead">Por encargo. Díganos para cuántos es y le cotizamos.</p>
+          <button class="btn btn-rojo" type="button" data-pesar="cerdo-horneado">Cotizar cerdo horneado</button>
+        </header>
+        <figure class="wipe" style="--w:50%">
+          <img class="wipe-antes" src="assets/img/cerdo-horneado-antes-960.webp" srcset="assets/img/cerdo-horneado-antes-600.webp 600w, assets/img/cerdo-horneado-antes-960.webp 960w" sizes="(min-width: 1000px) 760px, 92vw" width="960" height="540" alt="Tres piezas de cerdo todavía pálidas en una bandeja con papel aluminio" loading="lazy" decoding="async">
+          <img class="wipe-despues" src="assets/img/cerdo-horneado-despues-960.webp" srcset="assets/img/cerdo-horneado-despues-600.webp 600w, assets/img/cerdo-horneado-despues-960.webp 960w" sizes="(min-width: 1000px) 760px, 92vw" width="960" height="540" alt="Dos piezas de cerdo doradas en el horno" loading="lazy" decoding="async">
+          <span class="wipe-rotulo wipe-entra" aria-hidden="true">Así entra</span>
+          <span class="wipe-rotulo wipe-sale" aria-hidden="true">Así sale</span>
+          <span class="wipe-filo" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar el cerdo antes y después del horno" aria-valuetext="mitad crudo, mitad horneado">
+        </figure>
+        <ul class="polaroids" role="list" aria-label="Preparados por encargo"></ul>
+      </div>
+    </section>
+
+    <!-- ===== Encargos grandes ===== -->
+    <section class="seccion corte s-encargos" id="encargos" data-theme="carbon" aria-labelledby="t-encargos">
+      <div class="wrap enc">
+        <h2 class="display" id="t-encargos">Encargos grandes</h2>
+        <div class="enc-texto">
+          <p class="enc-que">Cerdo en canal o medio canal, para fiestas y negocios.</p>
+          <p>Cuéntenos la fecha y para cuántos es. El precio se lo cotizamos por WhatsApp.</p>
+          <div class="enc-botones">
+            <a class="btn btn-amarillo" href="https://wa.me/50688747436" data-wa="¡Hola, Carnicería La Negrita! Quiero cotizar cerdo en canal o medio canal.&#10;&#10;Fecha: &#10;Para cuántas personas: " target="_blank" rel="noopener"><svg class="ico ico-lleno" aria-hidden="true"><use href="#i-wa"/></svg>Cotizar por WhatsApp</a>
+            <button class="btn btn-linea" type="button" data-pesar="cerdo-en-canal-o-medio-canal"><span>Agregarlo a mi pedido</span></button>
+          </div>
+        </div>
+        <figure class="enc-foto"><img src="assets/img/canal-cerdo-600.webp" width="600" height="540" alt="Canales de cerdo colgados" loading="lazy" decoding="async"></figure>
+      </div>
+    </section>
+
+    <!-- ===== La verdura ===== -->
+    <section class="seccion corte s-verduleria" id="verduleria" data-theme="crema" aria-labelledby="t-verduleria">
+      <div class="wrap ver">
+        <header class="ver-cabeza">
+          <h2 class="display" id="t-verduleria">Y de una vez, la verdura</h2>
+          <p class="lead">En el mismo local hay verduras y abarrotes. Apunte lo que ocupa y va en el mismo pedido.</p>
+        </header>
+        <form class="ver-lista">
+          <label class="marcador" for="ver-texto">¿Qué le agrego?</label>
+          <textarea id="ver-texto" rows="3" placeholder="Cebolla, culantro, papas…"></textarea>
+          <button class="btn btn-verde" type="submit">Apúntemelo</button>
+        </form>
+        <div class="ver-olores">
+          <button class="tarjeta tarjeta-verde" type="button" data-pesar="mezcla-de-olores-congelada-cebolla-tomate-culantro-chile-dulce"><span class="tj-nombre">Mezcla de olores congelada</span><span class="tj-precio num" data-precio="mezcla-de-olores-congelada-cebolla-tomate-culantro-chile-dulce"></span></button>
+          <p>Cebolla, tomate, culantro y chile dulce.</p>
+        </div>
+      </div>
+      <div class="ver-tira" tabindex="0" role="group" aria-label="Fotos de la verdulería">
+        <img src="assets/img/verduleria-1-960.webp" srcset="assets/img/verduleria-1-600.webp 600w, assets/img/verduleria-1-960.webp 960w" sizes="(min-width: 900px) 560px, 78vw" width="960" height="720" alt="Zanahoria, piña, banano, tomate y chile dulce debajo de los estantes de abarrotes" loading="lazy" decoding="async">
+        <img src="assets/img/verduleria-2-960.webp" srcset="assets/img/verduleria-2-600.webp 600w, assets/img/verduleria-2-960.webp 960w" sizes="(min-width: 900px) 560px, 78vw" width="960" height="720" alt="Banano, ayote y culantro, con un manojo de cebollas colgado a la par" loading="lazy" decoding="async">
+        <img src="assets/img/verduleria-3-960.webp" srcset="assets/img/verduleria-3-600.webp 600w, assets/img/verduleria-3-960.webp 960w" sizes="(min-width: 900px) 560px, 78vw" width="960" height="720" alt="Plátanos y cebollas colgados junto a los estantes" loading="lazy" decoding="async">
+        <img src="assets/img/verduleria-4-960.webp" srcset="assets/img/verduleria-4-600.webp 600w, assets/img/verduleria-4-960.webp 960w" sizes="(min-width: 900px) 560px, 78vw" width="960" height="720" alt="Lechuga, zanahoria, pepino y remolacha de cerca" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <!-- ===== Visítenos ===== -->
+    <section class="seccion corte s-visita" id="visita" data-theme="rojo" aria-labelledby="t-visita">
+      <div class="wrap vis">
+        <figure class="vis-foto">
+          <img src="assets/img/local-960.webp" srcset="assets/img/local-600.webp 600w, assets/img/local-960.webp 960w" sizes="(min-width: 1000px) 700px, 92vw" width="960" height="720" alt="Interior del local: la vitrina de marco rojo al fondo, con abarrotes y verdura a la izquierda" loading="lazy" decoding="async">
+          <figcaption class="flecha flecha-crema"><span>Bienvenidos</span></figcaption>
+        </figure>
+        <div class="vis-datos">
+          <h2 class="display" id="t-visita">Visítenos</h2>
+          <p class="estado vis-estado" data-estado="neutro"><span class="estado-luz" aria-hidden="true"></span><span class="estado-texto">Lunes a sábado · 8:00 a.m. a 6:00 p.m.</span></p>
+          <table class="horario num">
+            <caption class="visually-hidden">Horario</caption>
+            <tbody>
+              <tr data-dia="lun"><th scope="row">Lunes</th><td></td></tr>
+              <tr data-dia="mar"><th scope="row">Martes</th><td></td></tr>
+              <tr data-dia="mie"><th scope="row">Miércoles</th><td></td></tr>
+              <tr data-dia="jue"><th scope="row">Jueves</th><td></td></tr>
+              <tr data-dia="vie"><th scope="row">Viernes</th><td></td></tr>
+              <tr data-dia="sab"><th scope="row">Sábado</th><td></td></tr>
+              <tr data-dia="dom"><th scope="row">Domingo</th><td></td></tr>
+            </tbody>
+          </table>
+          <ul class="contacto" role="list">
+            <li><a href="tel:+50625510239"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg><span class="num">2551-0239</span></a></li>
+            <li><a href="https://wa.me/50688747436" data-wa="¡Hola, Carnicería La Negrita!" target="_blank" rel="noopener"><svg class="ico ico-lleno" aria-hidden="true"><use href="#i-wa"/></svg><span class="num">8874-7436</span></a></li>
+            <li><a href="mailto:hernandezlanegrita@hotmail.com"><svg class="ico" aria-hidden="true"><use href="#i-correo"/></svg><span>hernandezlanegrita@hotmail.com</span></a></li>
+            <li><a href="https://www.facebook.com/carnicerialanegrita1954" target="_blank" rel="noopener"><svg class="ico ico-lleno" aria-hidden="true"><use href="#i-fb"/></svg><span>carnicerialanegrita1954</span></a></li>
+            <li data-direccion><a href="https://wa.me/50688747436" data-wa="¡Hola, Carnicería La Negrita! ¿Me pasa la dirección?" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>Cartago. Pídanos la dirección por WhatsApp</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="pie">
-    <div class="wrap">
+  <footer class="pie" data-theme="rojo">
+    <div class="pie-cortina"><img src="assets/brand/logo-una-tinta.svg" alt="Carnicería La Negrita" width="380" height="387" loading="lazy" decoding="async"></div>
+    <div class="wrap pie-datos">
       <p>© 2027 Carnicería La Negrita</p>
+      <p><a href="tel:+50625510239" class="num">2551-0239</a> · <a class="num" href="https://wa.me/50688747436" data-wa="¡Hola, Carnicería La Negrita!" target="_blank" rel="noopener">8874-7436</a></p>
+      <p>Sitio por Structura</p>
     </div>
   </footer>
 

@@ -9,12 +9,15 @@ export const FOTOS = {
   "cerdo-horneado-antes": { dir: "img", anchos: [600, 960], w: 960, h: 540 },
   "cerdo-horneado-despues": { dir: "img", anchos: [600, 960], w: 960, h: 540 },
   "churrasco": { dir: "cut", anchos: [480, 720], w: 720, h: 556 },
+  "churrasco-colgado": { dir: "cut", anchos: [300, 572], w: 572, h: 735 },
   "costilla-de-res": { dir: "cut", anchos: [480, 714], w: 714, h: 922 },
   "delmonico": { dir: "cut", anchos: [480, 554], w: 554, h: 663 },
   "grasa-de-cerdo": { dir: "img", anchos: [490], w: 490, h: 226 },
   "local": { dir: "img", anchos: [600, 960], w: 960, h: 720 },
   "lomito": { dir: "cut", anchos: [480, 556], w: 556, h: 333 },
+  "lomito-colgado": { dir: "cut", anchos: [300, 354], w: 354, h: 540 },
   "lomo-entero": { dir: "cut", anchos: [480, 807], w: 807, h: 349 },
+  "lomo-entero-colgado": { dir: "cut", anchos: [300, 389], w: 389, h: 799 },
   "lomo-para-cortar": { dir: "cut", anchos: [480, 1000], w: 1000, h: 516 },
   "mano-de-piedra": { dir: "cut", anchos: [480, 944], w: 944, h: 516 },
   "mano-de-piedra-cocida": { dir: "cut", anchos: [480, 643], w: 643, h: 540 },
@@ -30,4 +33,12 @@ export const FOTOS = {
   "verduleria-3": { dir: "img", anchos: [600, 960], w: 960, h: 720 },
   "verduleria-4": { dir: "img", anchos: [600, 960], w: 960, h: 720 },
   "vitrina": { dir: "img", anchos: [600, 960], w: 960, h: 720 },
+};
+
+// Las que además tienen la foto completa, con su fondo (polaroids)
+export const COMPLETAS = {
+  "carne-mechada-cocida": { dir: "img", anchos: [280], w: 280, h: 381 },
+  "mano-de-piedra-cocida": { dir: "img", anchos: [600, 720], w: 720, h: 540 },
+  "pierna-de-cerdo-cocida": { dir: "img", anchos: [600, 880], w: 880, h: 580 },
+  "tortas-de-carne": { dir: "img", anchos: [600, 880], w: 880, h: 500 },
 };

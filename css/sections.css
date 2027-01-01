@@ -483,3 +483,15 @@
 .pie-cortina img{ width:clamp(190px, 24vw, 320px); height:auto; opacity:.93; }
 .pie-datos{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 30px; padding-block:22px; font-weight:600; }
 .pie-datos a{ display:inline-block; padding-block:6px; }
+
+/* ============ Alto contraste del sistema ============ */
+/* Sin texturas, para que texto e íconos vayan sobre el fondo que eligió la persona; lo elegido usa su color de selección. */
+@media (forced-colors:active){
+  .bandeja, .bd-nota a, .bz-cuerpo, .cm-papel, .mostrador, .banda-acero, .receta, .s-preparados{ background-image:none; }
+  .btn, .tecla, .tecla-redonda, .chip, .bandeja, .tarjeta, .buscar input, .bz-cuerpo, .cm-papel, .cm-siempre, .mostrador, .receta, .vit-caja, .aviso, .barra-pedido{ border:1px solid; }
+  .tecla:has(:checked), .chip:has(:checked), .pestana[aria-selected="true"], .plato[aria-pressed="true"], .bandeja[aria-pressed="true"]{ forced-color-adjust:none; background:Highlight; color:HighlightText; }
+  .bandeja[aria-pressed="true"] .tarjeta{ forced-color-adjust:auto; }
+  .romana, .wipe{ forced-color-adjust:none; }
+  .cm-pasos button .ico{ background:none; }
+  .lcd-prendido{ fill:CanvasText; }
+}

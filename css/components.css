@@ -145,7 +145,7 @@
   font-family:var(--f-display); font-weight:800; font-size:23px; line-height:1; text-transform:uppercase; white-space:nowrap;
 }
 .pestana::after{
-  content:""; position:absolute; left:14px; right:14px; bottom:6px; height:5px; border-radius:2px; background:var(--amarillo);
+  content:""; position:absolute; left:14px; right:14px; bottom:6px; border-bottom:5px solid var(--amarillo); border-radius:2px; /* borde y no fondo: se ve también en alto contraste */
   scale:0 1; transform-origin:0 50%; transition:scale calc(.3s * var(--mov)) var(--ease-out);
 }
 .pestana[aria-selected="true"]::after{ scale:1 1; }

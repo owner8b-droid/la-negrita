@@ -232,7 +232,8 @@
 @media (hover:hover) and (min-width:900px){ .plato:hover{ color:var(--rojo-osc); } .plato:hover span{ translate:.1em 0; } .plato[aria-pressed="true"]:hover{ color:var(--rojo); } .plato[aria-pressed="true"]:hover span{ translate:.18em 0; } }
 
 /* ============ La vitrina ============ */
-.s-vitrina{ padding-block:clamp(40px, 4.4vw, 64px) clamp(96px, 12vw, 190px); }
+/* un enlace deja el título a 20 px de la barra: la balanza llega ya en su lugar fijo y se ve entera */
+.s-vitrina{ --aire:clamp(40px, 4.4vw, 64px); padding-block:var(--aire) clamp(96px, 12vw, 190px); scroll-margin-top:calc(4px - var(--aire)); }
 .vit{ display:grid; gap:clamp(20px, 2.6vw, 34px); }
 .vit-cabeza{ display:grid; gap:10px; }
 .vit-cabeza .buscar{ margin-top:6px; }
@@ -264,11 +265,20 @@
   .vit{ grid-template-columns:minmax(0,1fr) clamp(372px, 29vw, 420px); grid-template-rows:auto 1fr; align-items:start; }
   .vit-lado{
     grid-column:2; grid-row:1 / span 2;
-    display:flex; flex-direction:column; gap:18px; position:sticky; top:calc(var(--topbar-h) + 14px);
-    max-height:calc(100dvh - var(--topbar-h) - 28px);
+    display:flex; flex-direction:column; gap:18px; position:sticky; top:calc(var(--topbar-h) + 20px);
+    max-height:calc(100dvh - var(--topbar-h) - 32px);
   }
-  .vit-lado .bz-pesaje{ height:clamp(84px, calc(100dvh - 690px), 178px); }
-  .balanza{ flex:none; }
+  .vit-lado .bz-pesaje{ height:clamp(84px, calc(100dvh - 740px), 178px); }
+  /* si la balanza no cabe, se deslizan los controles; "Póngamelo" no se esconde nunca */
+  .balanza, .bz-cuerpo, .bz-mando{ display:flex; flex-direction:column; min-height:0; }
+  .bz-mando{ gap:0; }
+  .bz-alto, .bz-poner{ flex:none; }
+  .bz-campos{
+    display:grid; gap:13px; min-height:0; overflow-y:auto; margin:-8px -10px 0; padding:8px 10px 14px; scroll-padding-block:10px 18px;
+    scrollbar-width:thin; scrollbar-color:var(--acero-osc) transparent; -webkit-mask:linear-gradient(#000 calc(100% - 14px), transparent); mask:linear-gradient(#000 calc(100% - 14px), transparent);
+  }
+  .bz-grosores{ scroll-margin-bottom:0; }
+  .vit-lado[data-modo="pesando"] .comanda, .vit-lado[data-modo="pedido"] .balanza{ flex:none; }
   .cm-cerrar{ display:none; }
   /* mientras se pesa, la comanda queda doblada: solo se ve cuánto lleva */
   .vit-lado[data-modo="pesando"] .comanda:not(.con-lineas){ display:none; }
@@ -280,7 +290,21 @@
   .vit-lado[data-modo="pedido"] .bz-cuerpo{ padding-block:12px; }
   .vit-lado[data-modo="pedido"]:has(.con-lineas) .bz-cuerpo{ display:none; }
 }
-@media (min-width:1080px) and (max-height:790px){ .vit-lado .bz-frase{ display:none; } }
+@media (min-width:1080px) and (max-width:1279px){ .vit-cabeza .display{ font-size:7.2vw; } .pestana{ padding-inline:9px; font-size:20px; } .pestana::after{ left:9px; right:9px; } }
+/* ventanas bajas, como la de una portátil común: todo un poco más apretado, sin bajar de 44 px */
+@media (min-width:1080px) and (max-height:830px){
+  .vit-lado{ gap:14px; }
+  .vit-lado .bz-frase{ display:none; }
+  .vit-lado .bz-pesaje{ height:clamp(56px, calc(100dvh - 580px), 110px); }
+  .vit-lado .bz-cuerpo{ padding:12px 16px 14px; }
+  .vit-lado .bz-campos{ gap:9px; }
+  .vit-lado .bz-titular .titulo-3{ font-size:28px; }
+  .vit-lado .tecla{ min-height:44px; } .vit-lado .tecla-corte{ min-height:50px; gap:2px; }
+  .vit-lado .tecla-redonda{ width:48px; height:48px; } .vit-lado .romana{ height:44px; } .vit-lado .bz-valor strong{ font-size:40px; }
+  .vit-lado .bz-poner{ min-height:52px; }
+}
+/* más baja aún: se ve la balanza o el pedido, no los dos. Arriba sigue el botón "Su pedido" con la cuenta */
+@media (min-width:1080px) and (max-height:700px){ .vit-lado[data-modo="pesando"] .comanda, .vit-lado[data-modo="pedido"]:has(.con-lineas) .balanza{ display:none; } }
 
 /* ============ Los cortes de la casa ============ */
 .s-casa{ padding-bottom:clamp(96px, 11vw, 176px); overflow:clip; }

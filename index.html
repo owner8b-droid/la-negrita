@@ -213,27 +213,29 @@
             <div class="bz-cuerpo">
               <p class="bz-vacia">Toque un corte de la vitrina y se lo pongo en la balanza.</p>
               <form class="bz-mando" hidden>
-                <div class="bz-titular">
-                  <h3 class="titulo-3" id="bz-nombre" tabindex="-1">Balanza</h3>
-                  <p class="bz-precio"></p>
-                  <button class="bz-quitar" type="button" aria-label="Quitar de la balanza"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+                <div class="bz-campos" data-lenis-prevent>
+                  <div class="bz-titular">
+                    <h3 class="titulo-3" id="bz-nombre" tabindex="-1">Balanza</h3>
+                    <p class="bz-precio"></p>
+                    <button class="bz-quitar" type="button" aria-label="Quitar de la balanza"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+                  </div>
+                  <p class="bz-detalle"></p>
+                  <fieldset class="teclas bz-modos">
+                    <legend class="visually-hidden">¿Cómo lo quiere pedir?</legend>
+                  </fieldset>
+                  <div class="bz-cantidad">
+                    <button class="tecla-redonda" type="button" data-paso="-1" aria-label="Menos"><svg class="ico" aria-hidden="true"><use href="#i-menos"/></svg></button>
+                    <output class="bz-valor num"></output>
+                    <button class="tecla-redonda" type="button" data-paso="1" aria-label="Más"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg></button>
+                    <input class="romana" type="range" aria-label="Cantidad">
+                  </div>
+                  <fieldset class="bz-cortes">
+                    <legend>¿Cómo se lo corto?</legend>
+                    <div class="teclas"></div>
+                    <div class="bz-grosores" role="radiogroup" aria-label="¿De qué grosor?"></div>
+                  </fieldset>
+                  <p class="bz-frase marcador"></p>
                 </div>
-                <p class="bz-detalle"></p>
-                <fieldset class="teclas bz-modos">
-                  <legend class="visually-hidden">¿Cómo lo quiere pedir?</legend>
-                </fieldset>
-                <div class="bz-cantidad">
-                  <button class="tecla-redonda" type="button" data-paso="-1" aria-label="Menos"><svg class="ico" aria-hidden="true"><use href="#i-menos"/></svg></button>
-                  <output class="bz-valor num"></output>
-                  <button class="tecla-redonda" type="button" data-paso="1" aria-label="Más"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg></button>
-                  <input class="romana" type="range" aria-label="Cantidad">
-                </div>
-                <fieldset class="bz-cortes">
-                  <legend>¿Cómo se lo corto?</legend>
-                  <div class="teclas"></div>
-                  <div class="bz-grosores" role="radiogroup" aria-label="¿De qué grosor?"></div>
-                </fieldset>
-                <p class="bz-frase marcador"></p>
                 <button class="btn btn-rojo bz-poner" type="submit"><span class="bz-poner-texto">Póngamelo</span><span class="bz-poner-total num"></span></button>
                 <p class="visually-hidden" role="status" id="bz-voz"></p>
               </form>

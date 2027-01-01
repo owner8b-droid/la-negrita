@@ -1,0 +1,4 @@
+# GitHub Pages: estas carpetas quedan en el repo, pero no se publican en el sitio
+exclude:
+  - LEEME.md
+  - tools

@@ -1,0 +1,913 @@
+{
+  "_meta": {
+    "fuente": "productos.xlsx (Carnicería La Negrita) + respuestas de Franklin, 2027-01-01",
+    "moneda": "CRC",
+    "precio": "por kilo, salvo unidad = 'unidad'",
+    "disponible": "informativo (hay/agotado). No bloquea el pedido: la disponibilidad se confirma por WhatsApp.",
+    "iva": "tarifa copiada del Excel. Confirmar si los precios ya incluyen IVA antes de publicar.",
+    "foto": "clave de js/data/fotos.js (lo genera tools/fotos.py). null = se muestra el paquete envuelto.",
+    "etiqueta": "nota corta que sí ve el cliente en la balanza. 'notas' es interna y no se muestra.",
+    "porcion_g": "PROPUESTO: gramos crudos por persona para el modo 'Personas'. Lo valida el dueño.",
+    "platos": "PROPUESTO: qué corte pide cada plato y cuántos gramos por persona. Lo valida el dueño.",
+    "cierres_especiales": "fechas 'AAAA-MM-DD' en que no abren (feriados, Semana Santa). El estado en vivo y los días de retiro las respetan."
+  },
+  "config": {
+    "whatsapp": "50688747436",
+    "telefono": "2551-0239",
+    "correo": "hernandezlanegrita@hotmail.com",
+    "horario": {
+      "lun": [
+        "08:00",
+        "18:00"
+      ],
+      "mar": [
+        "08:00",
+        "18:00"
+      ],
+      "mie": [
+        "08:00",
+        "18:00"
+      ],
+      "jue": [
+        "08:00",
+        "18:00"
+      ],
+      "vie": [
+        "08:00",
+        "18:00"
+      ],
+      "sab": [
+        "08:00",
+        "18:00"
+      ],
+      "dom": null
+    },
+    "ciudad": "Cartago",
+    "codigo_postal": "30103",
+    "direccion": null,
+    "entrega_a_domicilio": null,
+    "facebook": "https://www.facebook.com/carnicerialanegrita1954",
+    "cierres_especiales": []
+  },
+  "categorias": [
+    {
+      "id": "res",
+      "nombre": "Res"
+    },
+    {
+      "id": "cerdo",
+      "nombre": "Cerdo"
+    },
+    {
+      "id": "aves",
+      "nombre": "Pollo"
+    },
+    {
+      "id": "embutidos",
+      "nombre": "Embutidos"
+    },
+    {
+      "id": "pescados",
+      "nombre": "Pescado"
+    },
+    {
+      "id": "otros",
+      "nombre": "Otros"
+    }
+  ],
+  "productos": [
+    {
+      "id": "tomahawk",
+      "nombre": "Tomahawk",
+      "categoria": "res",
+      "precio": 8900,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": true,
+      "foto": "tomahawk-hueso",
+      "sku": null,
+      "codigo_barras": null,
+      "cabys": null,
+      "iva": null,
+      "nombre_hacienda": null,
+      "pieza": {
+        "gramos": [
+          600,
+          700
+        ]
+      },
+      "notas": "precio dado por Franklin (no está en el Excel)"
+    },
+    {
+      "id": "lomito",
+      "nombre": "Lomito",
+      "categoria": "res",
+      "precio": 11800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": true,
+      "foto": "lomito",
+      "sku": "2-21",
+      "codigo_barras": "1615112",
+      "cabys": "2113100020200",
+      "iva": 13,
+      "nombre_hacienda": "Carne de res cortes finos prime",
+      "opciones": [
+        "Entero",
+        "En bistec",
+        "En trocitos",
+        "Molido"
+      ],
+      "porcion_g": 200
+    },
+    {
+      "id": "lomo-entero",
+      "nombre": "Lomo entero",
+      "categoria": "res",
+      "precio": 12700,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": true,
+      "foto": "lomo-entero",
+      "sku": "2-28",
+      "codigo_barras": "1615108",
+      "cabys": "2113100030100",
+      "iva": 13,
+      "nombre_hacienda": "Carnes de res, lomo, lomito, etc.",
+      "opciones": [
+        "Entero",
+        "En bistec",
+        "En trocitos",
+        "Molido"
+      ],
+      "porcion_g": 200
+    },
+    {
+      "id": "churrasco",
+      "nombre": "Churrasco",
+      "categoria": "res",
+      "precio": 7800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": true,
+      "foto": "churrasco",
+      "sku": "2-6",
+      "codigo_barras": "1615103",
+      "cabys": "2118304000100",
+      "iva": 13,
+      "nombre_hacienda": "Carne de res cortes finos",
+      "opciones": [
+        "Entero",
+        "En bistec",
+        "En trocitos",
+        "Molido"
+      ],
+      "notas": "mismo SKU que Delmónico (cortes finos)",
+      "porcion_g": 250
+    },
+    {
+      "id": "delmonico",
+      "nombre": "Delmónico",
+      "categoria": "res",
+      "precio": 7800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": true,
+      "foto": "delmonico",
+      "sku": "2-6",
+      "codigo_barras": "1615103",
+      "cabys": "2118304000100",
+      "iva": 13,
+      "nombre_hacienda": "Carne de res cortes finos",
+      "opciones": [
+        "Entero",
+        "En bistec",
+        "En trocitos",
+        "Molido"
+      ],
+      "notas": "mismo SKU que Churrasco (cortes finos)",
+      "porcion_g": 250
+    },
+    {
+      "id": "alvacio",
+      "nombre": "Alvacío",
+      "categoria": "res",
+      "precio": null,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": "alvacio",
+      "sku": null,
+      "codigo_barras": null,
+      "cabys": null,
+      "iva": null,
+      "nombre_hacienda": null,
+      "opciones": [
+        "Entero",
+        "En bistec",
+        "En trocitos",
+        "Molido"
+      ],
+      "por_confirmar": true,
+      "notas": "no está en el Excel: precio por confirmar",
+      "porcion_g": 250
+    },
+    {
+      "id": "mano-de-piedra",
+      "nombre": "Mano de piedra",
+      "categoria": "res",
+      "precio": null,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": "mano-de-piedra",
+      "sku": null,
+      "codigo_barras": null,
+      "cabys": null,
+      "iva": null,
+      "nombre_hacienda": null,
+      "opciones": [
+        "Entero",
+        "En bistec",
+        "En trocitos",
+        "Molido"
+      ],
+      "por_confirmar": true,
+      "notas": "no está en el Excel: precio por confirmar",
+      "porcion_g": 200
+    },
+    {
+      "id": "posta-de-res-bistec-o-trocitos",
+      "nombre": "Posta de res (bistec o trocitos)",
+      "categoria": "res",
+      "precio": 5800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-2",
+      "codigo_barras": "1617256",
+      "cabys": "2113100030300",
+      "iva": 13,
+      "nombre_hacienda": "Bistec, posta o trocitos de res, sin adobar",
+      "opciones": [
+        "Entero",
+        "En bistec",
+        "En trocitos",
+        "Molido"
+      ],
+      "porcion_g": 200
+    },
+    {
+      "id": "posta-molida-especial",
+      "nombre": "Posta molida especial",
+      "categoria": "res",
+      "precio": 6800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-3",
+      "codigo_barras": "1617883",
+      "cabys": "2113100020200",
+      "iva": 13,
+      "nombre_hacienda": "Carne molida de res, fresca o refrigerada",
+      "porcion_g": 150
+    },
+    {
+      "id": "carne-molida",
+      "nombre": "Carne molida",
+      "categoria": "res",
+      "precio": 4800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-7",
+      "codigo_barras": "1615017",
+      "cabys": "2111100030100",
+      "iva": 13,
+      "nombre_hacienda": "Carne molida de res",
+      "porcion_g": 150
+    },
+    {
+      "id": "carne-para-mechar-cecina-quititeada-gallinita",
+      "nombre": "Carne para mechar (cecina, quititeada, gallinita)",
+      "categoria": "res",
+      "precio": 5800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-28",
+      "codigo_barras": "1610927",
+      "cabys": "2113100030500",
+      "iva": 13,
+      "nombre_hacienda": "Cecina, quititeada, gallinita u otra carne para des.",
+      "opciones": [
+        "Entero",
+        "En bistec",
+        "En trocitos",
+        "Molido"
+      ],
+      "porcion_g": 200
+    },
+    {
+      "id": "costilla-de-res",
+      "nombre": "Costilla de res",
+      "categoria": "res",
+      "precio": 3900,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": "costilla-de-res",
+      "sku": "2-14",
+      "codigo_barras": "1617666",
+      "cabys": "2111100020100",
+      "iva": 13,
+      "nombre_hacienda": "Costilla de res sin adobar ni condimentar, fresca",
+      "porcion_g": 350
+    },
+    {
+      "id": "higado-de-res",
+      "nombre": "Hígado de res",
+      "categoria": "res",
+      "precio": 3400,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-10",
+      "codigo_barras": "1617730",
+      "cabys": null,
+      "iva": 13,
+      "nombre_hacienda": "Hígado de res, fresco o refrigerado",
+      "porcion_g": 150
+    },
+    {
+      "id": "posta-de-cerdo",
+      "nombre": "Posta de cerdo",
+      "categoria": "cerdo",
+      "precio": 3800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": "posta-de-cerdo",
+      "sku": "2-5",
+      "codigo_barras": "1615097",
+      "cabys": "2113300030100",
+      "iva": 13,
+      "nombre_hacienda": "Carne de cerdo cortes finos",
+      "opciones": [
+        "Entero",
+        "En bistec",
+        "En trocitos"
+      ],
+      "porcion_g": 200
+    },
+    {
+      "id": "chuleta-de-cerdo",
+      "nombre": "Chuleta de cerdo",
+      "categoria": "cerdo",
+      "precio": 3800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-29",
+      "codigo_barras": "1619831",
+      "cabys": "2111300020100",
+      "iva": 13,
+      "nombre_hacienda": "Chuleta de cerdo sin adobar ni condimentar, fresca",
+      "opciones": [
+        "Entero",
+        "En bistec",
+        "En trocitos"
+      ],
+      "porcion_g": 250
+    },
+    {
+      "id": "costilla-de-cerdo",
+      "nombre": "Costilla de cerdo",
+      "categoria": "cerdo",
+      "precio": 4500,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-23",
+      "codigo_barras": "1619826",
+      "cabys": "2113300020200",
+      "iva": 13,
+      "nombre_hacienda": "Costilla de cerdo, sin adobar ni condimentar, cong.",
+      "notas": "congelada",
+      "etiqueta": "Congelada",
+      "porcion_g": 350
+    },
+    {
+      "id": "chicharron",
+      "nombre": "Chicharrón",
+      "categoria": "cerdo",
+      "precio": 8500,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "3-1",
+      "codigo_barras": "1615066",
+      "cabys": "2111100030200",
+      "iva": 13,
+      "nombre_hacienda": "Chicharrones",
+      "porcion_g": 150
+    },
+    {
+      "id": "grasa-de-cerdo",
+      "nombre": "Grasa de cerdo",
+      "categoria": "cerdo",
+      "precio": 1800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": "grasa-de-cerdo",
+      "sku": "2-10",
+      "codigo_barras": "1617610",
+      "cabys": "2151101000200",
+      "iva": 13,
+      "nombre_hacienda": "Grasa de cerdo fresca, refrigerada o congelada"
+    },
+    {
+      "id": "cerdo-en-canal-o-medio-canal",
+      "nombre": "Cerdo en canal o medio canal",
+      "categoria": "cerdo",
+      "precio": null,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-4",
+      "codigo_barras": "1615086",
+      "cabys": "2113300010000",
+      "iva": 13,
+      "nombre_hacienda": "Carne de cerdo en canales o medios canales, fresca",
+      "cotizar": true,
+      "notas": "precio 0 en el Excel: se cotiza por WhatsApp"
+    },
+    {
+      "id": "pechuga-deshuesada",
+      "nombre": "Pechuga deshuesada",
+      "categoria": "aves",
+      "precio": 4800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "1-8",
+      "codigo_barras": "1615020",
+      "cabys": "2112100030100",
+      "iva": 13,
+      "nombre_hacienda": "Pechuga de pollo deshuesada, sin adobar ni condime.",
+      "opciones": [
+        "Entero",
+        "En trozos",
+        "Deshuesado"
+      ],
+      "porcion_g": 200
+    },
+    {
+      "id": "pechuga-con-hueso",
+      "nombre": "Pechuga con hueso",
+      "categoria": "aves",
+      "precio": 2900,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-17",
+      "codigo_barras": "1617811",
+      "cabys": "2112100030100",
+      "iva": 13,
+      "nombre_hacienda": "Pechuga de pollo sin deshuesar, sin adobar ni cood.",
+      "opciones": [
+        "Entero",
+        "En trozos",
+        "Deshuesado"
+      ],
+      "porcion_g": 300
+    },
+    {
+      "id": "alas-de-pollo",
+      "nombre": "Alas de pollo",
+      "categoria": "aves",
+      "precio": 2900,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "1-1",
+      "codigo_barras": "1614996",
+      "cabys": "2112100020200",
+      "iva": 13,
+      "nombre_hacienda": "Alas de pollo",
+      "porcion_g": 350
+    },
+    {
+      "id": "alas-y-muslos",
+      "nombre": "Alas y muslos",
+      "categoria": "aves",
+      "precio": 3200,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "1-2",
+      "codigo_barras": "1615001",
+      "cabys": "2112100020200",
+      "iva": 13,
+      "nombre_hacienda": "Alas de pollo y muslos",
+      "porcion_g": 350
+    },
+    {
+      "id": "trocitos-de-pollo-deshuesados",
+      "nombre": "Trocitos de pollo deshuesados",
+      "categoria": "aves",
+      "precio": 1900,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-13",
+      "codigo_barras": "1617800",
+      "cabys": "2112100030300",
+      "iva": 13,
+      "nombre_hacienda": "Trocitos de pollo (pechuga o muslo) deshuesados",
+      "opciones": [
+        "Entero",
+        "En trozos",
+        "Deshuesado"
+      ],
+      "notas": "verificar precio (₡1.900 parece bajo para deshuesado)",
+      "porcion_g": 200
+    },
+    {
+      "id": "pollo-ahumado",
+      "nombre": "Pollo ahumado",
+      "categoria": "aves",
+      "precio": 4800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "1-4",
+      "codigo_barras": "1616604",
+      "cabys": "2111300010000",
+      "iva": 13,
+      "nombre_hacienda": "Carne de pollo ahumada",
+      "porcion_g": 300
+    },
+    {
+      "id": "menudos-de-pollo",
+      "nombre": "Menudos de pollo",
+      "categoria": "aves",
+      "precio": 1800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "1-8",
+      "codigo_barras": "1618792",
+      "cabys": "2116001029900",
+      "iva": 13,
+      "nombre_hacienda": "Manudos o vísceras de pollo congelados n.c.p.",
+      "porcion_g": 150
+    },
+    {
+      "id": "consome-de-pollo",
+      "nombre": "Consomé de pollo",
+      "categoria": "aves",
+      "precio": 300,
+      "unidad": "unidad",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "1-3",
+      "codigo_barras": "1615003",
+      "cabys": "2389502000100",
+      "iva": 13,
+      "nombre_hacienda": "Consomé de pollo"
+    },
+    {
+      "id": "chorizo-de-cerdo",
+      "nombre": "Chorizo de cerdo",
+      "categoria": "embutidos",
+      "precio": 3200,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-31",
+      "codigo_barras": "1619892",
+      "cabys": "2118402010100",
+      "iva": 13,
+      "nombre_hacienda": "Chorizo de cerdo, sin enlatar o envasar, excepto",
+      "porcion_g": 150
+    },
+    {
+      "id": "chorizo-de-res",
+      "nombre": "Chorizo de res",
+      "categoria": "embutidos",
+      "precio": 3200,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-32",
+      "codigo_barras": "1619895",
+      "cabys": "2118401010100",
+      "iva": 13,
+      "nombre_hacienda": "Chorizo de bovino, sin enlatar o envasar, excepto",
+      "porcion_g": 150
+    },
+    {
+      "id": "salchichas-y-embutidos-surtidos",
+      "nombre": "Salchichas y embutidos surtidos",
+      "categoria": "embutidos",
+      "precio": 3200,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": "salchichas",
+      "sku": "2-13",
+      "codigo_barras": "1617773",
+      "cabys": "2111840201030",
+      "iva": 13,
+      "nombre_hacienda": "Chorizos, mortadelas, salchichas, salchichones y C.N.R",
+      "porcion_g": 100
+    },
+    {
+      "id": "mortadela-de-res",
+      "nombre": "Mortadela de res",
+      "categoria": "embutidos",
+      "precio": 2800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-25",
+      "codigo_barras": "1619080",
+      "cabys": "2118401010300",
+      "iva": 13,
+      "nombre_hacienda": "Mortadela de bovino, sin enlatar o envasar",
+      "porcion_g": 100
+    },
+    {
+      "id": "mortadela-de-cerdo",
+      "nombre": "Mortadela de cerdo",
+      "categoria": "embutidos",
+      "precio": 2800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-18",
+      "codigo_barras": "1618170",
+      "cabys": "2118402010300",
+      "iva": 13,
+      "nombre_hacienda": "Mortadela de cerdo, sin enlatar o envasar",
+      "porcion_g": 100
+    },
+    {
+      "id": "salchichon-de-res",
+      "nombre": "Salchichón de res",
+      "categoria": "embutidos",
+      "precio": 2800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": "salchichon",
+      "sku": "2-11",
+      "codigo_barras": "1617746",
+      "cabys": "2118401010500",
+      "iva": 13,
+      "nombre_hacienda": "Salchichón de bovino, sin enlatar o envasar",
+      "porcion_g": 100
+    },
+    {
+      "id": "salchichon-de-cerdo",
+      "nombre": "Salchichón de cerdo",
+      "categoria": "embutidos",
+      "precio": 2800,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": "salchichon",
+      "sku": "2-12",
+      "codigo_barras": "1617755",
+      "cabys": "2118402010500",
+      "iva": 13,
+      "nombre_hacienda": "Salchichón de cerdo, sin enlatar o envasar",
+      "porcion_g": 100
+    },
+    {
+      "id": "filete-de-pescado",
+      "nombre": "Filete de pescado",
+      "categoria": "pescados",
+      "precio": 3500,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-16",
+      "codigo_barras": "1618843",
+      "cabys": "2122101009900",
+      "iva": 13,
+      "nombre_hacienda": "Filete de pescado, fresco o refrigerado, n.c.p.",
+      "porcion_g": 200
+    },
+    {
+      "id": "bacalao-seco-salado",
+      "nombre": "Bacalao seco salado",
+      "categoria": "pescados",
+      "precio": 5500,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "3-1",
+      "codigo_barras": "1615073",
+      "cabys": "2123101000100",
+      "iva": 13,
+      "nombre_hacienda": "Bacalao seco salado, sin ahumar",
+      "porcion_g": 100
+    },
+    {
+      "id": "huevos",
+      "nombre": "Huevos",
+      "categoria": "otros",
+      "precio": 1200,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-24",
+      "codigo_barras": "1617892",
+      "cabys": "2230000000100",
+      "iva": 1,
+      "nombre_hacienda": "Huevos de gallina con cáscara, conservados o cocid.",
+      "notas": "el Excel dice kg: confirmar si se venden por kilo o por cartón"
+    },
+    {
+      "id": "mezcla-de-olores-congelada-cebolla-tomate-culantro-chile-dulce",
+      "nombre": "Mezcla de olores congelada (cebolla, tomate, culantro, chile dulce)",
+      "categoria": "otros",
+      "precio": 1200,
+      "unidad": "kg",
+      "disponible": true,
+      "destacado": false,
+      "foto": null,
+      "sku": "2-33",
+      "codigo_barras": "1619897",
+      "cabys": "2131900000400",
+      "iva": 13,
+      "nombre_hacienda": "(Cebolla, tomate, culantro, chile dulce, congelado)"
+    }
+  ],
+  "encargos": [
+    {
+      "id": "cerdo-horneado",
+      "nombre": "Cerdo horneado",
+      "precio": null,
+      "cotizar": true,
+      "foto": "cerdo-horneado",
+      "disponible": true
+    },
+    {
+      "id": "pierna-de-cerdo-cocida",
+      "nombre": "Pierna de cerdo cocida",
+      "precio": null,
+      "cotizar": true,
+      "foto": "pierna-de-cerdo-cocida",
+      "disponible": true
+    },
+    {
+      "id": "cerdo-adobado",
+      "nombre": "Cerdo adobado",
+      "precio": null,
+      "cotizar": true,
+      "foto": "cerdo-adobado",
+      "disponible": true
+    },
+    {
+      "id": "mano-de-piedra-cocida",
+      "nombre": "Mano de piedra cocida",
+      "precio": null,
+      "cotizar": true,
+      "foto": "mano-de-piedra-cocida",
+      "disponible": true
+    },
+    {
+      "id": "carne-mechada-cocida",
+      "nombre": "Carne mechada cocida",
+      "precio": null,
+      "cotizar": true,
+      "foto": "carne-mechada-cocida",
+      "disponible": true
+    },
+    {
+      "id": "tortas-de-carne",
+      "nombre": "Tortas de carne",
+      "precio": null,
+      "cotizar": true,
+      "foto": "tortas-de-carne",
+      "disponible": true
+    }
+  ],
+  "platos": [
+    {
+      "id": "olla-de-carne",
+      "nombre": "Olla de carne",
+      "lineas": [
+        {
+          "producto": "costilla-de-res",
+          "g": 250
+        },
+        {
+          "producto": "posta-de-res-bistec-o-trocitos",
+          "g": 100,
+          "opcion": "En trocitos"
+        }
+      ]
+    },
+    {
+      "id": "carne-mechada",
+      "nombre": "Carne mechada",
+      "lineas": [
+        {
+          "producto": "carne-para-mechar-cecina-quititeada-gallinita",
+          "g": 200,
+          "opcion": "Entero"
+        }
+      ]
+    },
+    {
+      "id": "bistec-encebollado",
+      "nombre": "Bistec encebollado",
+      "lineas": [
+        {
+          "producto": "posta-de-res-bistec-o-trocitos",
+          "g": 200,
+          "opcion": "En bistec"
+        }
+      ]
+    },
+    {
+      "id": "carne-asada",
+      "nombre": "Carne asada",
+      "lineas": [
+        {
+          "producto": "churrasco",
+          "g": 200,
+          "opcion": "En bistec"
+        },
+        {
+          "producto": "costilla-de-cerdo",
+          "g": 150
+        },
+        {
+          "producto": "chorizo-de-cerdo",
+          "g": 100
+        }
+      ]
+    },
+    {
+      "id": "arroz-con-pollo",
+      "nombre": "Arroz con pollo",
+      "lineas": [
+        {
+          "producto": "pechuga-con-hueso",
+          "g": 200,
+          "opcion": "En trozos"
+        }
+      ]
+    },
+    {
+      "id": "chifrijo",
+      "nombre": "Chifrijo",
+      "lineas": [
+        {
+          "producto": "chicharron",
+          "g": 150
+        }
+      ]
+    },
+    {
+      "id": "picadillo",
+      "nombre": "Picadillo",
+      "lineas": [
+        {
+          "producto": "carne-molida",
+          "g": 100
+        }
+      ]
+    }
+  ]
+}

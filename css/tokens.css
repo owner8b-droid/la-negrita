@@ -1,0 +1,57 @@
+/* Tokens de Carnicería La Negrita. Colores muestreados del logo.
+   Contraste medido (WCAG):
+   crema/rojo 5.8 · crema/carbon 15 · carbon/amarillo 10.3 · cafe/crema 9.2 · cafe/kraft 7.3 · rojo/crema 5.8 · rojo/kraft 4.7
+   amarillo/rojo 4.0 y cafe-claro/crema 3.5 → solo texto grande (≥24px, o ≥19px bold) */
+:root{
+  --rojo:#BC0405;
+  --rojo-osc:#8A0A0C;
+  --amarillo:#F6BE31;
+  --cafe:#633206;
+  --cafe-claro:#A27140;
+  --crema:#F5EFE3;
+  --kraft:#E6D6B8;
+  --acero:#C8CDD2;
+  --acero-osc:#8C949B;
+  --carbon:#1D1A18;
+  --verde:#3E7B3A;       /* solo en la sección de verdulería */
+
+  /* derivados */
+  --rojo-hondo:#6E0709;  /* juntas de la fachada, hueco de la cortina */
+  --cafe-suave:#7A4A1C;  /* texto secundario sobre crema y kraft */
+  --carbon-2:#2A2623;
+  --hueso:#FBF8F1;       /* campos de texto */
+
+  --f-display:"Big Shoulders Display", "Respaldo Display", "Arial Narrow", sans-serif;
+  --f-marker:"Permanent Marker", "Respaldo Marcador", cursive;
+  --f-text:"Public Sans", "Respaldo Texto", Arial, sans-serif;
+
+  --fs-h2:clamp(46px, 8.4vw, 96px);
+  --fs-h3:clamp(27px, 3vw, 38px);
+  --fs-lead:clamp(18px, 1.5vw, 21px);
+  --fs-body:17px;
+  --fs-chico:15px;
+
+  --gutter:clamp(16px, 4vw, 56px);
+  --ancho:1360px;
+  --radius:14px;
+  --radius-s:8px;
+  --topbar-h:64px;
+  --barra-h:0px;          /* alto de la barra "Su pedido" en móvil, lo pone comanda.js */
+  --corte:clamp(20px, 4.2vw, 64px);  /* caída de la diagonal entre secciones */
+
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+  --ease-inout:cubic-bezier(.65,0,.35,1);
+
+  --acero-cepillado:linear-gradient(#d9dde0, #b4bac0);
+  --sombra-s:0 1px 1px rgb(29 26 24 / .18), 0 3px 8px -2px rgb(29 26 24 / .28);
+  --sombra-m:0 2px 3px rgb(29 26 24 / .2), 0 14px 26px -10px rgb(29 26 24 / .5);
+}
+@media (min-width:900px){
+  :root{ --topbar-h:76px; --fs-body:18px; --fs-chico:16px; }
+}
+
+/* Tema por sección. La topbar toma el mismo valor mientras la sección pasa por debajo. */
+[data-theme="rojo"]{ --bg:var(--rojo); --tx:var(--crema); --tx-2:#F7DDCB; --linea:rgb(245 239 227 / .32); --foco:var(--amarillo); }
+[data-theme="crema"]{ --bg:var(--crema); --tx:var(--cafe); --tx-2:var(--cafe-suave); --linea:rgb(99 50 6 / .24); --foco:var(--rojo); }
+[data-theme="kraft"]{ --bg:var(--kraft); --tx:var(--cafe); --tx-2:var(--cafe-suave); --linea:rgb(99 50 6 / .3); --foco:var(--rojo); }
+[data-theme="carbon"]{ --bg:var(--carbon); --tx:var(--crema); --tx-2:#D3CABC; --linea:rgb(245 239 227 / .2); --foco:var(--amarillo); }

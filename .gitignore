@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.map
+qa/
+.playwright/
+# notas internas: quedan en la computadora, no en el repo público
+CLAUDE.md
+PRODUCT.md
+DESIGN.md
+.impeccable/

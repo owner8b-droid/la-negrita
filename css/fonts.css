@@ -1,0 +1,35 @@
+/* Fuentes auto-hospedadas (OFL y Apache 2.0), subset latino en woff2 con tools/fuentes.py.
+   Permanent Marker no trae ₡: los precios van siempre en display o en texto. */
+@font-face{
+  font-family:"Big Shoulders Display";
+  src:url("../assets/fonts/big-shoulders-display-var.woff2") format("woff2");
+  font-weight:600 900; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Permanent Marker";
+  src:url("../assets/fonts/permanent-marker.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Public Sans";
+  src:url("../assets/fonts/public-sans-var.woff2") format("woff2");
+  font-weight:400 700; font-style:normal; font-display:swap;
+}
+
+/* Respaldos con las mismas medidas: el texto no salta cuando llega la fuente */
+@font-face{
+  font-family:"Respaldo Display";
+  src:local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold");
+  size-adjust:67.6%; ascent-override:145.6%; descent-override:31.5%; line-gap-override:0%;
+  font-weight:600 900;
+}
+@font-face{
+  font-family:"Respaldo Marcador";
+  src:local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold");
+  size-adjust:102%; ascent-override:108.7%; descent-override:31.1%; line-gap-override:3%;
+}
+@font-face{
+  font-family:"Respaldo Texto";
+  src:local("Arial"), local("ArialMT"), local("Roboto"), local("Liberation Sans");
+  size-adjust:104.6%; ascent-override:90.8%; descent-override:21.5%; line-gap-override:0%;
+}

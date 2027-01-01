@@ -23,6 +23,7 @@ Se pueden hacer desde el navegador, sin instalar nada:
 | Poner el mapa | agregue `"mapa"` debajo de `"direccion"`, con el enlace de "Insertar un mapa" de Google Maps | `"mapa": "https://www.google.com/maps/embed?pb=…"` |
 | Ofrecer entrega a domicilio (el pedido pedirá la dirección) | `"entrega_a_domicilio"`, con las zonas y el costo | `"Cartago centro, ₡1.500"` |
 
+- **El catálogo lo puede leer cualquiera.** No escriba ahí notas internas ni nombres.
 - **Agotado no bloquea el pedido.** La bandeja dice "Agotado hoy · consulte" y la persona lo puede pedir igual.
 - **Los cierres especiales** cambian el letrero de abierto o cerrado, la cortina, la tabla del horario y los días de retiro.
 - **El número de WhatsApp** de los pedidos es `"whatsapp"`. Si cambia, cámbielo también en `index.html`, donde está escrito a la vista: busque `8874-7436` y `88747436`.
@@ -49,7 +50,6 @@ Sirven para Facebook, estados de WhatsApp o un código QR en el mostrador.
 - [ ] Mandar un pedido real desde un teléfono y revisar cómo llega.
 - [ ] Borrar en `index.html` la línea `<meta name="robots" content="noindex, nofollow">`.
 - [ ] Con dominio propio: cambiar `https://owner8b-droid.github.io/la-negrita/` en `index.html` (tres lugares).
-- [ ] Decidir si se quitan las `"notas"` internas del catálogo: ese archivo lo puede leer cualquiera.
 
 ## POR CONFIRMAR con el dueño
 

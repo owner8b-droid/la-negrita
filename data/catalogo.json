@@ -1,12 +1,12 @@
 {
   "_meta": {
-    "fuente": "productos.xlsx (Carnicería La Negrita) + respuestas de Franklin, 2027-01-01",
+    "fuente": "productos.xlsx (Carnicería La Negrita), 2027-01-01",
     "moneda": "CRC",
     "precio": "por kilo, salvo unidad = 'unidad'",
     "disponible": "informativo (hay/agotado). No bloquea el pedido: la disponibilidad se confirma por WhatsApp.",
     "iva": "tarifa copiada del Excel. Confirmar si los precios ya incluyen IVA antes de publicar.",
     "foto": "clave de js/data/fotos.js (lo genera tools/fotos.py). null = se muestra el paquete envuelto.",
-    "etiqueta": "nota corta que sí ve el cliente en la balanza. 'notas' es interna y no se muestra.",
+    "etiqueta": "nota corta que ve el cliente en la balanza.",
     "ideal": "PROPUESTO: para qué sirve cada corte de la casa. Lo valida el dueño.",
     "porcion_g": "PROPUESTO: gramos crudos por persona para el modo 'Personas'. Lo valida el dueño.",
     "platos": "PROPUESTO: qué corte pide cada plato y cuántos gramos por persona. Lo valida el dueño.",
@@ -97,8 +97,7 @@
           600,
           700
         ]
-      },
-      "notas": "precio dado por Franklin (no está en el Excel)"
+      }
     },
     {
       "id": "lomito",
@@ -167,7 +166,6 @@
         "En trocitos",
         "Molido"
       ],
-      "notas": "mismo SKU que Delmónico (cortes finos)",
       "porcion_g": 250
     },
     {
@@ -191,7 +189,6 @@
         "En trocitos",
         "Molido"
       ],
-      "notas": "mismo SKU que Churrasco (cortes finos)",
       "porcion_g": 250
     },
     {
@@ -215,7 +212,6 @@
         "Molido"
       ],
       "por_confirmar": true,
-      "notas": "no está en el Excel: precio por confirmar",
       "porcion_g": 250
     },
     {
@@ -239,7 +235,6 @@
         "Molido"
       ],
       "por_confirmar": true,
-      "notas": "no está en el Excel: precio por confirmar",
       "porcion_g": 200
     },
     {
@@ -406,7 +401,6 @@
       "cabys": "2113300020200",
       "iva": 13,
       "nombre_hacienda": "Costilla de cerdo, sin adobar ni condimentar, cong.",
-      "notas": "congelada",
       "etiqueta": "Congelada",
       "porcion_g": 350
     },
@@ -455,8 +449,7 @@
       "cabys": "2113300010000",
       "iva": 13,
       "nombre_hacienda": "Carne de cerdo en canales o medios canales, fresca",
-      "cotizar": true,
-      "notas": "precio 0 en el Excel: se cotiza por WhatsApp"
+      "cotizar": true
     },
     {
       "id": "pechuga-deshuesada",
@@ -551,7 +544,6 @@
         "En trozos",
         "Deshuesado"
       ],
-      "notas": "verificar precio (₡1.900 parece bajo para deshuesado)",
       "porcion_g": 200
     },
     {
@@ -758,8 +750,7 @@
       "codigo_barras": "1617892",
       "cabys": "2230000000100",
       "iva": 1,
-      "nombre_hacienda": "Huevos de gallina con cáscara, conservados o cocid.",
-      "notas": "el Excel dice kg: confirmar si se venden por kilo o por cartón"
+      "nombre_hacienda": "Huevos de gallina con cáscara, conservados o cocid."
     },
     {
       "id": "mezcla-de-olores-congelada-cebolla-tomate-culantro-chile-dulce",

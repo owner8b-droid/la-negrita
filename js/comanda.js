@@ -1,5 +1,5 @@
 // La comanda: líneas, total, datos del retiro y el mensaje de WhatsApp.
-import { colones, escapar, kilos, nombreCorto } from "./formato.js";
+import { colones, escapar, junto, kilos, nombreCorto } from "./formato.js";
 import { cantidad, corte, enlaceWa, LIMITES, mensaje } from "./pedido.js";
 import { bloques } from "./horario.js";
 import { opcionRadio } from "./balanza.js";
@@ -14,6 +14,8 @@ export function crearComanda({ pedido, config, alCambiarLinea }) {
   const falta = $(".cm-falta");
   const fx = { imprimir: null };
   let dias = [];
+  let firmaDias = "";
+  let eligioHora = false;
   let intento = false; // ya tocó "enviar": se muestran los faltantes
 
   const fila = ({ p, it, clave, kg, total }) => {
@@ -21,10 +23,10 @@ export function crearComanda({ pedido, config, alCambiarLinea }) {
     const l = LIMITES[it.modo];
     const nombre = escapar(nombreCorto(p));
     const peso = it.modo === "plata" || it.modo === "personas" || it.modo === "piezas" ? (kg === null ? "" : `≈ ${kilos(kg)}`) : "";
-    const detalle = escapar([c, peso].filter(Boolean).join(" · "));
+    const detalle = escapar(junto([c, peso].filter(Boolean).join(" · ")));
     return `<li class="cm-linea" data-clave="${escapar(clave)}">
       <button class="cm-nombre" type="button" data-hacer="editar"><span>${nombre}</span><small>${detalle ? `${detalle}<br>` : ""}<u>Cambiar</u></small></button>
-      <p class="cm-precio num">${total === null ? "A cotizar" : `≈ ${colones(total)}`}</p>
+      <p class="cm-precio num">${total === null ? "A cotizar" : junto(`≈ ${colones(total)}`)}</p>
       ${it.modo === "encargo" ? "" : `<div class="cm-pasos" role="group" aria-label="Cantidad de ${nombre}">
         <button type="button" data-hacer="menos" aria-label="Menos ${nombre}"${it.valor <= l.min ? " disabled" : ""}><svg class="ico" aria-hidden="true"><use href="#i-menos"/></svg></button>
         <output class="num">${cantidad(it)}</output>
@@ -52,6 +54,7 @@ export function crearComanda({ pedido, config, alCambiarLinea }) {
     $(".cm-pie").hidden = !hay;
     $(".cm-resumen").textContent = hay ? `${ls.length} ${ls.length === 1 ? "corte" : "cortes"}` : "";
     $("#cm-total").textContent = total ? `≈ ${colones(total)}${pendientes ? " + lo que se cotiza" : ""}` : "A cotizar";
+    if (que.tipo === "enviado") { llenar(); notaHora.textContent = ""; } // la verdura y las notas eran de ese pedido
     if (que.tipo !== "enviado" && el.dataset.paso !== "compra") paso("compra");
     enlazar();
     document.querySelectorAll("[data-siempre]").forEach(siempre);
@@ -69,13 +72,28 @@ export function crearComanda({ pedido, config, alCambiarLinea }) {
   }
 
   // ---------- retiro ----------
+  /** Pone al día los días y las horas. Devuelve true si la hora que estaba puesta ya no se puede y hubo que moverla. */
   function pintarDias() {
+    const nuevos = bloques(config);
+    const firma = JSON.stringify(nuevos);
+    if (firma === firmaDias) return false; // no se toca la lista: la persona puede tenerla abierta
+    firmaDias = firma;
+    dias = nuevos;
     const dia = form.dia.value;
     const hora = form.hora.value;
-    dias = bloques(config);
     form.dia.innerHTML = dias.map((d) => `<option value="${d.iso}">${d.texto}</option>`).join("");
     if (dias.some((d) => d.iso === dia)) form.dia.value = dia;
     pintarHoras(hora);
+    return Boolean(hora) && (form.dia.value !== dia || form.hora.value !== hora);
+  }
+  const notaHora = $("#cm-hora-nota");
+  const avisarHora = () => { notaHora.textContent = junto(`Esa hora ya no se puede. Quedó para el ${cuando()}`); };
+  /** Cada medio minuto. Si la persona había escogido la hora, se le avisa del cambio. */
+  function alDia() {
+    if (!pintarDias()) return;
+    if (eligioHora && !pedido.vacio()) avisarHora();
+    eligioHora = false;
+    enlazar();
   }
   function pintarHoras(previa) {
     const d = dias.find((x) => x.iso === form.dia.value) ?? dias[0];
@@ -89,25 +107,36 @@ export function crearComanda({ pedido, config, alCambiarLinea }) {
   };
 
   // ---------- enviar ----------
-  const faltantes = () => [pedido.vacio() && "un corte", !pedido.datos.nombre.trim() && "su nombre"].filter(Boolean);
+  const aDomicilio = () => pedido.datos.entrega === "domicilio";
+  const sinLlenar = () => ["nombre", aDomicilio() && "direccion"].filter((k) => k && !pedido.datos[k].trim());
+  const faltantes = () => [pedido.vacio() && "un corte", ...sinLlenar().map((k) => ({ nombre: "su nombre", direccion: "la dirección" })[k])].filter(Boolean);
   function enlazar() {
     const f = faltantes();
     enviar.setAttribute("aria-disabled", String(f.length > 0));
     if (f.length) enviar.setAttribute("aria-describedby", "cm-falta"); else enviar.removeAttribute("aria-describedby");
     falta.textContent = f.length ? `Falta ${f.join(" y ")} para enviarlo.` : "";
     enviar.href = enlaceWa(config.whatsapp, f.length ? "" : mensaje(pedido.lineas(), { ...pedido.datos, cuandoTexto: cuando() }));
-    const mal = intento && !pedido.datos.nombre.trim();
-    form.nombre.setAttribute("aria-invalid", String(mal));
-    $("#cm-nombre-error").hidden = !mal;
+    for (const k of ["nombre", "direccion"]) {
+      const mal = intento && sinLlenar().includes(k);
+      form[k].setAttribute("aria-invalid", String(mal));
+      $(`#cm-${k}-error`).hidden = !mal;
+    }
   }
   enviar.addEventListener("click", (e) => {
-    pintarDias(); // por si la página quedó abierta un rato y ese bloque ya pasó
+    const movida = pintarDias(); // por si la página quedó abierta un rato y ese bloque ya pasó
     enlazar();
     if (faltantes().length) {
       e.preventDefault();
       intento = true;
       enlazar();
-      if (!pedido.vacio()) { form.nombre.focus(); form.nombre.scrollIntoView({ block: "nearest" }); }
+      const campo = !pedido.vacio() && form[sinLlenar()[0]];
+      if (campo) { campo.focus(); campo.scrollIntoView({ block: "nearest" }); }
+      return;
+    }
+    if (movida) { // que no salga con una hora que la persona no ha visto
+      e.preventDefault();
+      avisarHora();
+      form.hora.focus();
       return;
     }
     setTimeout(() => paso("enviado"), 400); // WhatsApp se abre en otra pestaña; al volver, pregunta si se envió
@@ -152,23 +181,34 @@ export function crearComanda({ pedido, config, alCambiarLinea }) {
   form.addEventListener("input", (e) => {
     const { name, value } = e.target;
     if (name in pedido.datos) pedido.anotar(name, value);
+    if (name === "entrega") pintarEntrega();
     if (name === "dia") pintarHoras(form.hora.value);
+    if (name === "dia" || name === "hora") { eligioHora = true; notaHora.textContent = ""; }
     enlazar();
   });
   if (config.entrega_a_domicilio) {
     $(".cm-entrega").hidden = false;
     $(".cm-entrega .chips").innerHTML = [["retiro", "Paso por él"], ["domicilio", "Entrega a domicilio"]]
       .map(([v, t]) => opcionRadio("entrega", v, v === pedido.datos.entrega, `<span>${t}</span>`, "chip")).join("");
-    const nota = document.querySelector("[data-entrega-nota]");
-    nota.textContent = typeof config.entrega_a_domicilio === "string" ? config.entrega_a_domicilio : "";
   } else pedido.datos.entrega = "retiro";
-  for (const k of ["nombre", "verdura", "notas"]) form[k].value = pedido.datos[k];
+  // config.entrega_a_domicilio puede traer las zonas y el costo
+  const zonas = typeof config.entrega_a_domicilio === "string" ? config.entrega_a_domicilio.replace(/\.$/, "") : "";
+  function pintarEntrega() {
+    const va = aDomicilio();
+    $('[data-campo="direccion"]').hidden = !va;
+    $('[for="cm-dia"]').textContent = va ? "¿Qué día?" : "¿Qué día pasa?";
+    const entrega = zonas ? `Entrega a domicilio: ${zonas}.` : config.entrega_a_domicilio ? "" : "Consulte entrega por WhatsApp.";
+    $(".cm-nota").textContent = [!va && "Se retira en la carnicería.", entrega].filter(Boolean).join(" ");
+  }
+  pintarEntrega();
+  function llenar() { for (const k of ["nombre", "direccion", "verdura", "notas"]) form[k].value = pedido.datos[k]; }
+  llenar();
 
   pedido.alCambiar(pintar);
   pintarDias();
   pintar();
   return {
-    el, fx, pintarDias,
+    el, fx, alDia,
     anotarVerdura(texto) { form.verdura.value = texto; pedido.anotar("verdura", texto); enlazar(); },
   };
 }

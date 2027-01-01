@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
-    // La primera vez de la sesión la cortina arranca abajo y js/main.js la levanta. Con un enlace directo o con movimiento reducido ya está arriba.
+    // La primera vez de la sesión la cortina arranca abajo y js/main.js la levanta. Con un enlace directo (#visita, ?corte=tomahawk) o con movimiento reducido ya está arriba.
     (function (r) {
       var c = "js";
-      try { if (!location.hash && !sessionStorage.getItem("lanegrita:abierto") && !matchMedia("(prefers-reduced-motion: reduce)").matches) c += " bajada"; } catch (e) {}
+      try { if (!location.hash && !/[?&]corte=/.test(location.search) && !sessionStorage.getItem("lanegrita:abierto") && !matchMedia("(prefers-reduced-motion: reduce)").matches) c += " bajada"; } catch (e) {}
       r.className = c;
     })(document.documentElement);
   </script>
@@ -17,6 +17,20 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#BC0405">
   <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/brand/icono-180.png">
+  <!-- Al compartir el enlace. Van con la dirección completa: cambiarla aquí cuando haya dominio propio (ver LEEME.md) -->
+  <link rel="canonical" href="https://owner8b-droid.github.io/la-negrita/">
+  <meta property="og:url" content="https://owner8b-droid.github.io/la-negrita/">
+  <meta property="og:image" content="https://owner8b-droid.github.io/la-negrita/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="El rótulo “La carnicería de barrio de Cartago” y un corte de res sobre la balanza">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:site_name" content="Carnicería La Negrita">
+  <meta property="og:title" content="Carnicería La Negrita · Pedidos por WhatsApp en Cartago">
+  <meta property="og:description" content="Pida por kilos, por plata o para tantas personas, y díganos cómo se lo cortamos.">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preload" href="assets/fonts/big-shoulders-display-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -167,7 +181,7 @@
           <div class="buscar" role="search">
             <svg class="ico" aria-hidden="true"><use href="#i-buscar"/></svg>
             <label class="visually-hidden" for="buscar">Buscar un corte en la vitrina</label>
-            <input id="buscar" type="search" placeholder="Buscar corte…" autocomplete="off" enterkeyhint="search" spellcheck="false">
+            <input id="buscar" name="buscar" type="search" placeholder="Buscar corte…" autocomplete="off" enterkeyhint="search" spellcheck="false">
           </div>
         </header>
 
@@ -248,26 +262,32 @@
                 <form class="cm-form" id="cm-form" novalidate>
                   <div class="campo" data-campo="nombre">
                     <label for="cm-nombre">¿A nombre de quién?</label>
-                    <input id="cm-nombre" name="nombre" type="text" autocomplete="name" autocapitalize="words" required aria-describedby="cm-nombre-error">
+                    <input id="cm-nombre" name="nombre" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="80" required aria-describedby="cm-nombre-error">
                     <p class="campo-error" id="cm-nombre-error" hidden>Falta su nombre, para apartarle el pedido.</p>
                   </div>
                   <fieldset class="cm-entrega" hidden>
                     <legend>¿Pasa por él o se lo llevamos?</legend>
                     <div class="chips"></div>
                   </fieldset>
+                  <div class="campo" data-campo="direccion" hidden>
+                    <label for="cm-direccion">¿A qué dirección?</label>
+                    <input id="cm-direccion" name="direccion" type="text" autocomplete="street-address" maxlength="200" aria-describedby="cm-direccion-error">
+                    <p class="campo-error" id="cm-direccion-error" hidden>Falta la dirección, para llevárselo.</p>
+                  </div>
                   <div class="cm-cuando">
                     <div class="campo"><label for="cm-dia">¿Qué día pasa?</label><div class="select"><select id="cm-dia" name="dia"></select></div></div>
-                    <div class="campo"><label for="cm-hora">¿A qué hora?</label><div class="select"><select id="cm-hora" name="hora"></select></div></div>
+                    <div class="campo"><label for="cm-hora">¿A qué hora?</label><div class="select"><select id="cm-hora" name="hora" aria-describedby="cm-hora-nota"></select></div></div>
+                    <p class="campo-error" id="cm-hora-nota" role="status"></p>
                   </div>
                   <div class="campo">
                     <label for="cm-verdura">¿Le agrego algo de la verdulería? <small>opcional</small></label>
-                    <input id="cm-verdura" name="verdura" type="text" autocomplete="off" placeholder="Cebolla, culantro, papas…">
+                    <input id="cm-verdura" name="verdura" type="text" autocomplete="off" maxlength="400" placeholder="Cebolla, culantro, papas…">
                   </div>
                   <div class="campo">
                     <label for="cm-notas">Notas para el carnicero <small>opcional</small></label>
-                    <textarea id="cm-notas" name="notas" rows="2" placeholder="Sin grasa, en bolsas de medio kilo…"></textarea>
+                    <textarea id="cm-notas" name="notas" rows="2" autocomplete="off" maxlength="400" placeholder="Sin grasa, en bolsas de medio kilo…"></textarea>
                   </div>
-                  <p class="cm-nota">Se retira en la carnicería. <span data-entrega-nota>Consulte entrega por WhatsApp.</span></p>
+                  <p class="cm-nota">Se retira en la carnicería. Consulte entrega por WhatsApp.</p>
                 </form>
 
                 <div class="cm-enviado" hidden>
@@ -377,7 +397,7 @@
         </header>
         <form class="ver-lista" data-entra>
           <label class="marcador" for="ver-texto">¿Qué le agrego?</label>
-          <textarea id="ver-texto" rows="3" placeholder="Cebolla, culantro, papas…"></textarea>
+          <textarea id="ver-texto" name="verdura" rows="3" autocomplete="off" maxlength="400" placeholder="Cebolla, culantro, papas…"></textarea>
           <button class="btn btn-verde" type="submit">Apúntemelo</button>
         </form>
         <div class="ver-olores">
@@ -430,9 +450,9 @@
   <footer class="pie" data-theme="rojo">
     <div class="pie-cortina"><div class="pc-hoja"><img src="assets/brand/logo-una-tinta.svg" alt="Carnicería La Negrita" width="380" height="387" loading="lazy" decoding="async"></div></div>
     <div class="wrap pie-datos">
-      <p>© 2027 Carnicería La Negrita</p>
+      <p translate="no">© 2027 Carnicería La Negrita</p>
       <p><a href="tel:+50625510239" class="num">2551-0239</a> · <a class="num" href="https://wa.me/50688747436" data-wa="¡Hola, Carnicería La Negrita!" target="_blank" rel="noopener">8874-7436</a></p>
-      <p>Sitio por Structura</p>
+      <p>Sitio por <span translate="no">Structura</span></p>
     </div>
   </footer>
 

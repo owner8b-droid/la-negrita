@@ -6,9 +6,9 @@ export function titulos(gsap, SplitText) {
   gsap.utils.toArray(".seccion h2.display").filter(debajo).forEach((h) => SplitText.create(h, {
     type: "lines", mask: "lines", autoSplit: true,
     onSplit(t) {
-      // la máscara deja aire para las tildes y para el ¿
-      t.masks.forEach((m) => { m.style.padding = ".2em .05em .1em"; m.style.margin = "-.2em -.05em -.1em"; });
-      return gsap.from(t.lines, { yPercent: 118, rotation: 3, transformOrigin: "0 100%", stagger: 0.08, scrollTrigger: { trigger: h, start: "top 84%", once: true } });
+      // la máscara deja aire arriba para las tildes y abajo para el pie del ¿
+      t.masks.forEach((m) => { m.style.padding = ".2em .05em .28em"; m.style.margin = "-.2em -.05em -.28em"; });
+      return gsap.from(t.lines, { yPercent: 142, rotation: 3, transformOrigin: "0 100%", stagger: 0.08, scrollTrigger: { trigger: h, start: "top 84%", once: true } });
     },
   }));
 }

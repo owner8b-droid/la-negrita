@@ -126,6 +126,7 @@ export function mensaje(lineas, f) {
     "",
     `Nombre: ${f.nombre.trim()}`,
     `${f.entrega === "domicilio" ? "Entrega" : "Retiro"}: ${f.cuandoTexto}`,
+    f.entrega === "domicilio" && f.direccion?.trim() ? `Dirección: ${f.direccion.trim()}` : null,
     f.notas?.trim() ? `Notas: ${f.notas.trim()}` : null,
   ].filter((x) => x !== null).join("\n");
 }

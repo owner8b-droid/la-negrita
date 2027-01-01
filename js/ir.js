@@ -8,6 +8,18 @@ export function irA(el, { directo = false } = {}) {
   el.scrollIntoView({ behavior: directo || quieto.matches ? "auto" : "smooth", block: "start" });
 }
 
+/** Un enlace directo (…/#visita) llega antes de que el catálogo llene la página: se acomoda al final, si la persona no se ha movido. */
+export function llegarA(el) {
+  const { type } = performance.getEntriesByType("navigation")[0] ?? {};
+  if (type === "reload" || type === "back_forward") return; // el navegador ya sabe dónde iba
+  const control = new AbortController();
+  for (const t of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(t, () => control.abort(), { passive: true, signal: control.signal });
+  const ir = () => { if (!control.signal.aborted) irA(el, { directo: true }); };
+  ir();
+  document.fonts.ready.then(ir);
+  if (document.readyState !== "complete") addEventListener("load", ir, { once: true });
+}
+
 /** Los enlaces internos mueven también el foco, para seguir con el teclado desde ahí. */
 export function enlacesInternos() {
   document.addEventListener("click", (e) => {

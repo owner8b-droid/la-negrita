@@ -1,5 +1,7 @@
 // Formato de precios, pesos y cantidades en palabras ("kilo y medio", "cinco mil").
 export const colones = (n) => "₡" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+/** Un número no se separa de su unidad al final del renglón. Solo para la pantalla: el mensaje de WhatsApp va con espacios normales. */
+export const junto = (t) => t.replace(/≈ /g, "≈\u00a0").replace(/(\d) (kg\b|g\b|a\.m\.|p\.m\.)/g, "$1\u00a0$2");
 export const kilos = (n) => n.toLocaleString("es-CR", { maximumFractionDigits: 2 }) + " kg"; // 1,5 kg
 
 const HASTA_29 = ["cero", "un", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce", "trece", "catorce", "quince",

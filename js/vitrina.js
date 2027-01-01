@@ -25,7 +25,9 @@ export function crearVitrina({ catalogo, pedido, config, alElegir }) {
   const mensaje = panel.querySelector(".vit-mensaje");
   const buscar = document.getElementById("buscar");
   const fx = { cambio: null };
-  let categoria = categorias[0].id;
+  const enUrl = (c) => sinTildes(c.nombre).replaceAll(" ", "-"); // el nombre que se ve: …/?ver=pollo abre esa pestaña
+  const pedida = new URLSearchParams(location.search).get("ver");
+  let categoria = (categorias.find((c) => enUrl(c) === pedida) ?? categorias[0]).id;
   let enPlato = null;
 
   // Se busca por nombre, categoría, corte y plato: "olla de carne" encuentra la costilla
@@ -97,6 +99,12 @@ export function crearVitrina({ catalogo, pedido, config, alElegir }) {
     pintar(todos.filter((p) => p.categoria === id), sentido);
   }
 
+  /** Cuando la persona cambia de pestaña, la dirección de la página la recuerda: sirve para recargar y para compartirla. */
+  function escoger(t, op) {
+    elegir(t.dataset.cat, op);
+    history.replaceState(history.state, "", `?ver=${enUrl(categorias[pestanas.indexOf(t)])}#vitrina`);
+  }
+
   function filtrar() {
     const q = buscar.value.trim();
     if (!q) return elegir(categoria);
@@ -120,14 +128,14 @@ export function crearVitrina({ catalogo, pedido, config, alElegir }) {
 
   lista.addEventListener("click", (e) => {
     const t = e.target.closest("[role=tab]");
-    if (t) elegir(t.dataset.cat);
+    if (t) escoger(t);
   });
   lista.addEventListener("keydown", (e) => {
     const i = pestanas.indexOf(e.target.closest("[role=tab]"));
     const a = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: pestanas.length - 1 }[e.key];
     if (i < 0 || a === undefined) return;
     e.preventDefault();
-    elegir(pestanas[(a + pestanas.length) % pestanas.length].dataset.cat, { foco: true });
+    escoger(pestanas[(a + pestanas.length) % pestanas.length], { foco: true });
   });
   let reloj;
   buscar.addEventListener("input", () => { clearTimeout(reloj); reloj = setTimeout(filtrar, 120); });

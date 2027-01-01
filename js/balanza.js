@@ -1,5 +1,5 @@
 // La balanza: un corte a la vez. Aquí se dice cuánto (kilos, plata o personas) y cómo se corta.
-import { colones, enLetras, enMinuscula, kilos, kilosEnPalabras, nombreCorto, partesNombre, plataEnPalabras } from "./formato.js";
+import { colones, enLetras, enMinuscula, junto, kilos, kilosEnPalabras, nombreCorto, partesNombre, plataEnPalabras } from "./formato.js";
 import { ajustar, calcular, claveLinea, frase, GROSORES, LIMITES, modos, opcionInicial, personas, sinPrecio } from "./pedido.js";
 import { crearLcd } from "./lcd.js";
 import { imagen } from "./imagen.js";
@@ -72,7 +72,7 @@ export function crearBalanza({ pedido, alPoner, alQuitar }) {
       detalle && !/bistec|trocitos/.test(detalle) && `${detalle[0].toUpperCase()}${detalle.slice(1)}.`,
       p.etiqueta && `${p.etiqueta}.`,
     ].filter(Boolean);
-    $(".bz-detalle").textContent = notas.join(" ");
+    $(".bz-detalle").textContent = junto(notas.join(" "));
     $(".bz-detalle").hidden = !notas.length;
 
     const m = $(".bz-modos");
@@ -109,14 +109,14 @@ export function crearBalanza({ pedido, alPoner, alQuitar }) {
       unidad: () => [`${it.valor} ${it.valor === 1 ? "unidad" : "unidades"}`, "", enLetras(it.valor, true)],
       encargo: () => ["", "", ""],
     }[it.modo]();
-    $(".bz-valor").innerHTML = `<strong>${grande}</strong>${chico ? `<small>${chico}</small>` : ""}`;
+    $(".bz-valor").innerHTML = junto(`<strong>${grande}</strong>${chico ? `<small>${chico}</small>` : ""}`);
     barra.setAttribute("aria-valuetext", dicho);
     $('[data-paso="-1"]').disabled = it.valor <= l.min;
     $('[data-paso="1"]').disabled = it.valor >= l.tope;
 
     $(".bz-grosores").hidden = it.opcion !== "En bistec";
     $(".bz-frase").textContent = frase(p, it).texto;
-    $(".bz-poner-total").textContent = total === null ? "" : `≈ ${colones(total)}`;
+    $(".bz-poner-total").textContent = total === null ? "" : junto(`≈ ${colones(total)}`);
 
     // más kilos, más carne en el plato
     const copias = it.modo === "piezas" || it.modo === "unidad" ? Math.min(it.valor, 3) : 1;

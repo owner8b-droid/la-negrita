@@ -5,9 +5,22 @@ import fs from "node:fs";
 import * as F from "../../js/formato.js";
 import * as P from "../../js/pedido.js";
 import * as H from "../../js/horario.js";
+import { crearPedido } from "../../js/estado.js";
 
-const cat = JSON.parse(fs.readFileSync(new URL("../../data/catalogo.json", import.meta.url)));
-const prod = Object.fromEntries([...cat.productos, ...cat.encargos.map((e) => ({ ...e, categoria: "encargos" }))].map((p) => [p.id, p]));
+const real = JSON.parse(fs.readFileSync(new URL("../../data/catalogo.json", import.meta.url)));
+const porId = (c) => Object.fromEntries([...c.productos, ...c.encargos.map((e) => ({ ...e, categoria: "encargos" }))].map((p) => [p.id, p]));
+
+// Las cuentas se prueban con precios, horario y cierres fijos: así, cambiar data/catalogo.json no rompe ninguna prueba.
+// El catálogo de verdad se revisa al final.
+const FIJOS = {
+  "posta-de-res-bistec-o-trocitos": { precio: 5800 }, "carne-molida": { precio: 4800 }, "consome-de-pollo": { precio: 300 }, churrasco: { precio: 7800 },
+  tomahawk: { precio: 8900, pieza: { gramos: [600, 700] } }, alvacio: { precio: null, por_confirmar: true }, "mano-de-piedra": { precio: null, por_confirmar: true },
+};
+const dia = ["08:00", "18:00"];
+const cat = structuredClone(real);
+cat.productos.forEach((p) => Object.assign(p, FIJOS[p.id]));
+Object.assign(cat.config, { whatsapp: "50688747436", horario: { lun: dia, mar: dia, mie: dia, jue: dia, vie: dia, sab: dia, dom: null }, cierres_especiales: [] });
+const prod = porId(cat);
 const cr = (t) => new Date(`${t}:00-06:00`); // hora de pared en Costa Rica
 
 test("precios y pesos", () => {
@@ -89,13 +102,16 @@ test("mensaje de WhatsApp", () => {
     "(El total final depende del peso real. Por favor confirmar disponibilidad.)", "",
     "Nombre: Ana", "Retiro: sábado 2 de enero, 10:30 a.m.",
   ].join("\n"));
+  const d = P.mensaje(lineas, { nombre: "Ana", cuandoTexto: "hoy", entrega: "domicilio", direccion: " Del parque, 100 m norte ", notas: "sin grasa" });
+  assert.ok(d.endsWith("Nombre: Ana\nEntrega: hoy\nDirección: Del parque, 100 m norte\nNotas: sin grasa"));
+  assert.doesNotMatch(P.mensaje(lineas, { nombre: "Ana", cuandoTexto: "hoy", entrega: "retiro", direccion: "x" }), /Dirección/, "si pasa por él, la dirección guardada no va");
   const url = new URL(P.enlaceWa(cat.config.whatsapp, m));
   assert.equal(url.origin + url.pathname, "https://wa.me/50688747436");
   assert.equal(url.searchParams.get("text"), m, "el mensaje sobrevive a la codificación");
 });
 
-test("todos los productos se pueden pedir en todos sus modos", () => {
-  for (const p of Object.values(prod)) for (const modo of P.modos(p)) {
+test("catálogo: todos los productos se pueden pedir en todos sus modos", () => {
+  for (const p of Object.values(porId(real))) for (const modo of P.modos(p)) {
     const it = { id: p.id, modo, valor: P.LIMITES[modo].inicial, opcion: p.opciones?.[0] };
     const t = P.linea(p, it) + P.frase(p, it).texto;
     assert.doesNotMatch(t, /undefined|NaN|null/, `${p.id} / ${modo}`);
@@ -103,11 +119,24 @@ test("todos los productos se pueden pedir en todos sus modos", () => {
   }
 });
 
-test("los platos apuntan a productos con precio", () => {
-  for (const pl of cat.platos) for (const l of pl.lineas) {
-    assert.ok(prod[l.producto]?.precio, `${pl.id} → ${l.producto}`);
-    if (l.opcion) assert.ok(prod[l.producto].opciones.includes(l.opcion), `${pl.id} → ${l.opcion}`);
+test("catálogo: los platos apuntan a productos con precio", () => {
+  const p = porId(real);
+  for (const pl of real.platos) for (const l of pl.lineas) {
+    assert.ok(p[l.producto]?.precio, `${pl.id} → ${l.producto}`);
+    if (l.opcion) assert.ok(p[l.producto].opciones.includes(l.opcion), `${pl.id} → ${l.opcion}`);
   }
+});
+
+test("catálogo: datos bien escritos", () => {
+  const ids = [...real.productos, ...real.encargos].map((p) => p.id);
+  assert.equal(new Set(ids).size, ids.length, "ningún id repetido");
+  for (const p of [...real.productos, ...real.encargos]) {
+    assert.ok(p.precio == null || (Number.isInteger(p.precio) && p.precio > 0), `${p.id}: el precio va en colones, entero y sin puntos`);
+    assert.equal(typeof p.disponible, "boolean", p.id);
+  }
+  const hora = /^([01]\d|2[0-3]):[0-5]\d$/;
+  for (const [d, h] of Object.entries(real.config.horario)) assert.ok(h === null || (h.length === 2 && h.every((x) => hora.test(x)) && h[0] < h[1]), `horario de ${d}`);
+  for (const f of real.config.cierres_especiales) assert.match(f, /^\d{4}-\d{2}-\d{2}$/, "los cierres van como AAAA-MM-DD");
 });
 
 test("estado en vivo", () => {
@@ -138,4 +167,38 @@ test("bloques de retiro", () => {
   assert.equal(d[0].texto, "Mañana, lunes 4");
   assert.equal(d[0].largo, "lunes 4 de enero");
   assert.ok(d.every((x) => new Date(`${x.iso}T12:00Z`).getUTCDay() !== 0), "nunca domingo");
+});
+
+test("tabla del horario", () => {
+  const s = (config, t) => H.semana(config, cr(t));
+  const normal = s(cat.config, "2027-01-06T10:00");
+  assert.deepEqual(normal.map((d) => d.dia), ["lun", "mar", "mie", "jue", "vie", "sab", "dom"]);
+  assert.deepEqual(normal.filter((d) => d.hoy).map((d) => d.dia), ["mie"]);
+  assert.equal(normal[0].texto, "8:00 a.m. a 6:00 p.m.");
+  assert.equal(normal[6].texto, "Cerrado");
+  const feriado = { ...cat.config, cierres_especiales: ["2027-01-08", "2027-01-20"] };
+  const f = s(feriado, "2027-01-06T10:00");
+  assert.equal(f[4].texto, "Cerrado el 8 de enero", "el cierre de esta semana se dice en su fila");
+  assert.equal(f[2].texto, "8:00 a.m. a 6:00 p.m.", "el de dentro de dos semanas todavía no");
+  assert.equal(s(feriado, "2027-01-08T10:00")[4].hoy, true);
+});
+
+test("el pedido: juntar, quitar y deshacer", () => {
+  const pedido = crearPedido(cat);
+  const [clave] = pedido.agregar({ id: "churrasco", modo: "kilos", valor: 1, opcion: "En bistec" });
+  pedido.agregar({ id: "churrasco", modo: "kilos", valor: 0.5, opcion: "En bistec" });
+  assert.equal(pedido.lineas().length, 1);
+  assert.equal(pedido.lineas()[0].it.valor, 1.5);
+  const deshacer = pedido.quitar(clave);
+  assert.equal(pedido.vacio(), true);
+  pedido.agregar({ id: "churrasco", modo: "kilos", valor: 2, opcion: "En bistec" });
+  deshacer();
+  assert.equal(pedido.lineas().length, 1, "deshacer no deja dos líneas iguales");
+  assert.equal(pedido.lineas()[0].it.valor, 3.5);
+});
+
+test("número y unidad no se separan", () => {
+  assert.equal(F.junto("≈ 1,5 kg, a unos 250 g por persona"), "≈\u00a01,5\u00a0kg, a unos 250\u00a0g por persona");
+  assert.equal(F.junto("Abierto · cierra a las 6:00 p.m."), "Abierto · cierra a las 6:00\u00a0p.m.");
+  assert.equal(F.junto("4 gruesos"), "4 gruesos");
 });

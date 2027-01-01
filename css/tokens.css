@@ -1,7 +1,7 @@
 /* Tokens de Carnicería La Negrita. Colores muestreados del logo.
    Contraste medido (WCAG):
    crema/rojo 5.8 · crema/carbon 15 · carbon/amarillo 10.3 · cafe/crema 9.2 · cafe/kraft 7.3 · rojo/crema 5.8 · rojo/kraft 4.7
-   amarillo/rojo 4.0 y cafe-claro/crema 3.5 → solo texto grande (≥24px, o ≥19px bold) */
+   amarillo/rojo 3.9, verde/crema 4.47 y cafe-claro/crema 3.5 → solo texto grande (≥24px, o ≥19px bold) */
 :root{
   --rojo:#BC0405;
   --rojo-osc:#8A0A0C;
@@ -31,7 +31,7 @@
   --fs-body:17px;
   --fs-chico:15px;
 
-  --gutter:clamp(16px, 4vw, 56px);
+  --gutter:max(clamp(16px, 4vw, 56px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); /* con el teléfono acostado, el margen libra la muesca */
   --ancho:1360px;
   --radius:14px;
   --radius-s:8px;

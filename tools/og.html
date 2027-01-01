@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es-CR">
+<!-- De aquí salen assets/og.jpg (1200 × 630, lo que se ve al compartir el enlace) y assets/brand/icono-180.png.
+     Sin precios: la imagen no se actualiza sola. Abrir con el servidor local en /tools/og.html y capturar #og y #icono. -->
+<meta charset="utf-8">
+<title>Imagen para compartir</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<style>
+  *{ box-sizing:border-box; margin:0; }
+  body{ background:#333; }
+  #og{ position:relative; width:1200px; height:630px; overflow:hidden; display:grid; grid-template-columns:624px 1fr; background:repeating-linear-gradient(180deg, transparent 0 60px, var(--rojo-osc) 60px 62px), var(--rojo); color:var(--crema); font-family:var(--f-display); }
+  .rotulo{ display:grid; align-content:space-between; padding:38px 0 0 48px; background:var(--rojo); }
+  h1{ font-weight:900; font-size:105px; line-height:.92; white-space:nowrap; text-transform:uppercase; letter-spacing:-.004em; text-shadow:0 1px 1px var(--rojo-osc), 0 6px 14px rgb(60 0 0 / .45); }
+  h1 span{ display:block; }
+  .pide{ margin-left:-48px; padding:19px 0 21px 48px; font-weight:800; font-size:45px; line-height:1; text-transform:uppercase; color:var(--carbon); background:url("../assets/tex/acero.webp") 50% 50% / 480px, var(--acero-cepillado); box-shadow:0 -6px 16px rgb(60 0 0 / .4); }
+  .pide b{ color:var(--rojo); font-weight:900; }
+  .ventana{ position:relative; overflow:hidden; box-shadow:-5px 0 0 var(--acero), -7px 0 0 var(--rojo-hondo);
+    background:linear-gradient(rgb(70 32 6 / .34), transparent 90px), repeating-linear-gradient(0deg, transparent 0 68px, rgb(99 50 6 / .13) 68px 70px), repeating-linear-gradient(90deg, transparent 0 104px, rgb(99 50 6 / .13) 104px 106px), var(--crema); }
+  .cortina{ position:absolute; inset:0 0 auto; height:34px; background:linear-gradient(transparent calc(100% - 15px), #5d656b calc(100% - 15px), #aab1b7 calc(100% - 9px), #6e767d), repeating-linear-gradient(#dfe3e6 0 3px, #bfc5ca 6px 13px, #8f979e 17px 18px); box-shadow:0 8px 14px rgb(30 15 5 / .45); }
+  .riel{ position:absolute; left:0; right:0; top:54px; height:13px; background:linear-gradient(#f6f7f8, #b4bbc1 45%, #747c83); box-shadow:0 5px 8px rgb(60 30 10 / .32); }
+  .tag{ position:absolute; top:62px; padding-top:var(--c); }
+  .tag::before, .tag::after{ content:""; position:absolute; top:0; left:50%; width:3px; height:calc(var(--c) + 9px); background:#8a6a3c; transform-origin:50% 0; rotate:24deg; } .tag::after{ rotate:-24deg; }
+  .tag span{ position:relative; z-index:1; display:block; padding:12px 22px 11px; font-family:var(--f-marker); font-size:41px; line-height:1; color:var(--crema); border-radius:6px; background:linear-gradient(168deg, #C9100F, var(--rojo) 45%, #A80305); box-shadow:var(--sombra-m), inset 0 0 0 2px rgb(245 239 227 / .28); }
+  .carne{ position:absolute; left:50%; bottom:34px; width:520px; translate:-50% 0; filter:drop-shadow(0 14px 11px rgb(60 25 5 / .42)); }
+  .plato{ position:absolute; left:34px; right:34px; bottom:18px; height:25px; border-radius:5px 5px 18px 18px; background:linear-gradient(#fbfcfc, #c5cacf 32%, #8d959c 62%, #6e767d); box-shadow:0 7px 11px rgb(60 25 5 / .4); }
+  .logo{ position:absolute; left:48px; top:346px; width:172px; filter:drop-shadow(0 5px 9px rgb(30 0 0 / .45)); }
+  #icono{ width:180px; height:180px; display:grid; place-items:center; background:var(--crema); margin-top:20px; } #icono img{ width:166px; height:auto; }
+</style>
+<div id="og">
+  <div class="rotulo">
+    <h1><span>La carnicería</span><span>de barrio</span><span>de Cartago</span></h1>
+    <p class="pide">Pida por <b>WhatsApp</b></p>
+  </div>
+  <div class="ventana">
+    <div class="riel"></div>
+    <div class="tag" style="left:70px;--c:26px"><span>Res</span></div>
+    <div class="tag" style="left:204px;--c:56px"><span>Cerdo</span></div>
+    <div class="tag" style="left:388px;--c:34px"><span>Pollo</span></div>
+    <div class="cortina"></div>
+    <div class="plato"></div>
+    <img class="carne" src="../assets/cut/tomahawk-938.webp" alt="">
+  </div>
+  <img class="logo" src="../assets/brand/logo.svg" alt="">
+</div>
+<div id="icono"><img src="../assets/brand/logo.svg" alt=""></div>
+</html>

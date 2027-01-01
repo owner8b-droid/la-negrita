@@ -32,7 +32,6 @@ export const FOTOS = {
   "verduleria-2": { dir: "img", anchos: [600, 960], w: 960, h: 720 },
   "verduleria-3": { dir: "img", anchos: [600, 960], w: 960, h: 720 },
   "verduleria-4": { dir: "img", anchos: [600, 960], w: 960, h: 720 },
-  "vitrina": { dir: "img", anchos: [600, 960], w: 960, h: 720 },
 };
 
 // Las que además tienen la foto completa, con su fondo (polaroids)

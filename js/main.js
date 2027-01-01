@@ -7,13 +7,13 @@ import { crearComanda } from "./comanda.js";
 import { crearMostrador } from "./mostrador.js";
 import { crearCocina } from "./cocina.js";
 import { crearCuchillo } from "./cuchillo.js";
-import { bandas, cortesDeLaCasa, crearWipe, polaroids, verduleria, visita } from "./secciones.js";
+import { bandas, cortesDeLaCasa, crearWipe, horario, polaroids, verduleria, visita } from "./secciones.js";
 import { ANCHA, crearHojas } from "./hojas.js";
 import { avisar } from "./aviso.js";
-import { colones } from "./formato.js";
+import { colones, junto } from "./formato.js";
 import { enlaceWa } from "./pedido.js";
 import { estado } from "./horario.js";
-import { enlacesInternos, irA, quieto } from "./ir.js";
+import { enlacesInternos, irA, llegarA, quieto } from "./ir.js";
 import { caer, deslizar, envolver, imprimir, pantallaViva, pasarCuchillo, pegar } from "./fx/balanza.js";
 
 const raiz = document.documentElement;
@@ -39,13 +39,14 @@ function temaTopbar() {
 function enVivo(config, alCambiar) {
   const pintar = () => {
     const e = estado(config);
+    const texto = junto(e.texto);
     document.querySelectorAll("[data-estado]:not(.balanza)").forEach((p) => {
       p.dataset.estado = e.abierto ? "abierto" : "cerrado";
       const t = p.querySelector(".estado-texto");
-      if (t.textContent !== e.texto) t.textContent = e.texto;
+      if (t.textContent !== texto) t.textContent = texto;
     });
     raiz.dataset.local = e.abierto ? "abierto" : "cerrado";
-    document.querySelector(".cortina-letrero").textContent = e.abierto || !e.proxima ? "" : `Cerrado. Abrimos ${e.proxima.dia} a las ${e.proxima.hora}`;
+    document.querySelector(".cortina-letrero").textContent = e.abierto || !e.proxima ? "" : junto(`Cerrado. Abrimos ${e.proxima.dia} a las ${e.proxima.hora}`);
     alCambiar?.(e);
   };
   pintar();
@@ -152,6 +153,16 @@ async function iniciar() {
     if (ANCHA.matches) irA(seccionVitrina);
     pesar(b.dataset.pesar);
   });
+  // …/?corte=tomahawk llega con ese corte ya en la balanza: para publicarlo en Facebook o mandarlo por WhatsApp
+  const corte = new URLSearchParams(location.search).get("corte");
+  if (pedido.productos.has(corte)) {
+    vitrina.mostrar(corte);
+    llegarA(seccionVitrina);
+    pesar(corte);
+  } else if (location.hash) {
+    const destino = document.getElementById(location.hash.slice(1));
+    if (destino) llegarA(destino);
+  }
 
   // ---------- movimiento que acompaña cada acción ----------
   /** El paquete va a la línea nueva de la comanda si se está viendo; si no, al botón o a la barra del pedido. */
@@ -202,7 +213,7 @@ async function iniciar() {
   ANCHA.addEventListener("change", accesos);
   accesos();
 
-  enVivo(config, () => comanda.pintarDias());
+  enVivo(config, () => { comanda.alDia(); horario(config); });
   levantar(mostrador);
 
   // GSAP y Lenis entran cuando la página ya se puede usar

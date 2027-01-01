@@ -24,7 +24,6 @@ CALIDAD = 80
 # nombre web: (archivo original, caja de recorte o None, fuerza del balance 0 a 1)
 FOTOS = {
     "local": ("carniceria.jpg", None, 0),
-    "vitrina": ("urnafrontal.jpg", None, 1),
     "verduleria-1": ("productos_verduleria.jpg", None, 0.3),
     "verduleria-2": ("servicios_verduleria.jpg", None, 0.3),
     "verduleria-3": ("verduleria_lateral.jpg", None, 0.3),

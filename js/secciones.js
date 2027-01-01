@@ -1,9 +1,9 @@
 // Secciones que salen del catálogo: cortes de la casa, preparados, horno, verdura y visita.
-import { colones, escapar } from "./formato.js";
+import { colones, escapar, junto } from "./formato.js";
 import { COMPLETAS, FOTOS } from "./data/fotos.js";
 import { foto, giro } from "./imagen.js";
 import { tarjeta } from "./vitrina.js";
-import { fmtHora, relojCR } from "./horario.js";
+import { semana } from "./horario.js";
 import { avisar } from "./aviso.js";
 
 const GANCHO = `<svg class="gancho" viewBox="0 0 44 78" aria-hidden="true"><path stroke="#7d858c" d="M31 13C31 2 14 2 14 13c0 16 18 21 18 40 0 17-22 17-23 3"/><path stroke="#eef0f1" stroke-width="2" d="M29.5 12.5C29 4.5 16 4.5 15.5 13c0 15 18 21 18 39"/></svg>`;
@@ -15,7 +15,7 @@ export function cortesDeLaCasa(pedido) {
   const fila = document.querySelector(".casa-fila");
   fila.innerHTML = [...pedido.productos.values()].filter((p) => p.destacado).map((p) => {
     const clave = FOTOS[`${p.foto}-colgado`] ? `${p.foto}-colgado` : p.foto;
-    const rango = p.pieza ? ` Pieza de ${p.pieza.gramos[0]} a ${p.pieza.gramos[1]} g: de ${colones((p.pieza.gramos[0] * p.precio) / 1000)} a ${colones((p.pieza.gramos[1] * p.precio) / 1000)}.` : "";
+    const rango = p.pieza ? junto(` Pieza de ${p.pieza.gramos[0]} a ${p.pieza.gramos[1]} g: de ${colones((p.pieza.gramos[0] * p.precio) / 1000)} a ${colones((p.pieza.gramos[1] * p.precio) / 1000)}.`) : "";
     return `<li>
       <div class="pieza" style="--ancla:${COLGADO[p.id]?.[0] ?? 50}%;--largo:${COLGADO[p.id]?.[1] ?? 1}"><div class="colgada">${GANCHO}${foto(clave, { sizes: "(min-width: 1000px) 18vw, 62vw" })}</div>${tarjeta(p)}</div>
       <div class="casa-dato"><p><strong>Ideal para:</strong> ${escapar(p.ideal ?? "").replace(/^./, (c) => c.toLowerCase())}${rango}</p>
@@ -59,31 +59,38 @@ export function crearWipe() {
 export function verduleria({ pedido, comanda }) {
   const f = document.querySelector(".ver-lista");
   const t = f.querySelector("textarea");
+  const campo = document.getElementById("cm-verdura");
+  const enUnaLinea = () => t.value.trim().replace(/\s*\n\s*/g, ", ");
+  // la libreta y el campo de la comanda dicen siempre lo mismo
   t.value = pedido.datos.verdura;
+  t.addEventListener("change", () => comanda.anotarVerdura(enUnaLinea()));
+  campo.addEventListener("input", () => { t.value = campo.value; });
+  pedido.alCambiar((que) => { if (que.tipo === "enviado") t.value = ""; });
   f.addEventListener("submit", (e) => {
     e.preventDefault();
-    const texto = t.value.trim().replace(/\s*\n\s*/g, ", ");
+    const texto = enUnaLinea();
     if (!texto) return t.focus();
     comanda.anotarVerdura(texto);
     avisar(pedido.vacio() ? "Apuntado. Elija la carne y va todo junto." : "Apuntado. Va con su pedido.");
   });
 }
 
+/** La tabla del horario, con el día de hoy marcado. Se repinta sola: la página puede quedar abierta de un día para otro. */
+export function horario(config) {
+  for (const { dia, texto, hoy } of semana(config)) {
+    const tr = document.querySelector(`.horario [data-dia="${dia}"]`);
+    tr.querySelector("td").textContent = junto(texto);
+    tr.classList.toggle("hoy", hoy);
+    if (hoy) tr.setAttribute("aria-current", "date"); else tr.removeAttribute("aria-current");
+  }
+}
+
 export function visita(config) {
-  const hoy = ["dom", "lun", "mar", "mie", "jue", "vie", "sab"][relojCR().dia];
-  const min = (t) => { const [h, m] = t.split(":"); return +h * 60 + +m; };
-  document.querySelectorAll(".horario tr").forEach((tr) => {
-    const h = config.horario[tr.dataset.dia];
-    tr.querySelector("td").textContent = h ? `${fmtHora(min(h[0]))} a ${fmtHora(min(h[1]))}` : "Cerrado";
-    const es = tr.dataset.dia === hoy;
-    tr.classList.toggle("hoy", es);
-    if (es) tr.setAttribute("aria-current", "date"); else tr.removeAttribute("aria-current");
-  });
   // Cuando el dueño confirme la dirección, basta con llenar config.direccion (y config.mapa) en el catálogo
   if (!config.direccion) return;
   const li = document.querySelector("[data-direccion]");
   const p = document.createElement("p");
-  p.textContent = config.direccion;
+  p.append(li.querySelector("svg"), config.direccion);
   li.replaceChildren(p);
   if (config.mapa) {
     const m = document.createElement("iframe");

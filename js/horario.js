@@ -63,6 +63,18 @@ export function estado(config, ahora = new Date()) {
   return { abierto: false, corto: "Cerrado", texto: p ? `Cerrado · abre ${p.dia} ${p.hora}` : "Cerrado", proxima: p };
 }
 
+/** La tabla del horario, de lunes a domingo. Un cierre especial que cae en los próximos siete días se dice en su fila. */
+export function semana(config, ahora = new Date()) {
+  const r = relojCR(ahora);
+  return [1, 2, 3, 4, 5, 6, 0].map((d) => {
+    const iso = sumar(r.iso, (d - r.dia + 7) % 7);
+    const h = config.horario[DIAS[d]];
+    const especial = h && config.cierres_especiales?.includes(iso);
+    const texto = !h ? "Cerrado" : especial ? `Cerrado el ${fmtDia(iso).split(" ").slice(1).join(" ")}` : `${fmtHora(aMin(h[0]))} a ${fmtHora(aMin(h[1]))}`;
+    return { dia: DIAS[d], texto, hoy: d === r.dia };
+  });
+}
+
 /** Días y horas para retirar. Hoy, solo los bloques que empiezan en más de 60 minutos. */
 export function bloques(config, ahora = new Date(), dias = 7) {
   const r = relojCR(ahora);

@@ -32,7 +32,7 @@ export function crearPedido(catalogo) {
 
   const guardado = leer(K_PEDIDO) ?? {};
   let lineas = limpiarTodas(guardado.lineas);
-  const datos = { nombre: "", verdura: "", notas: "", entrega: "retiro" };
+  const datos = { nombre: "", verdura: "", notas: "", entrega: "retiro", direccion: "" };
   for (const k of Object.keys(datos)) if (typeof guardado.datos?.[k] === "string") datos[k] = guardado.datos[k];
 
   const avisar = (que) => {
@@ -88,7 +88,12 @@ export function crearPedido(catalogo) {
       if (i < 0) return () => {};
       const [fuera] = lineas.splice(i, 1);
       avisar({ tipo: "quitar", claves: [clave] });
-      return () => { lineas.splice(i, 0, fuera); avisar({ tipo: "agregar", claves: [clave] }); };
+      return () => {
+        // si mientras tanto volvió a pedir lo mismo, se suma en vez de quedar dos líneas iguales
+        const igual = lineas.find((l) => claveLinea(l) === clave);
+        if (igual) igual.valor = ajustar(igual.modo, igual.valor + fuera.valor); else lineas.splice(i, 0, fuera);
+        avisar({ tipo: "agregar", claves: [clave] });
+      };
     },
     anotar(campo, valor) {
       datos[campo] = valor;
